@@ -1,0 +1,15 @@
+case,NPC_M,PV_kW,area,note
+annual_budget 9 M,26.78,5500.0,300.0,max month 5 (94.9%)
+annual_budget 15 M,24.21,10000.0,300.0,max month 5 (94.9%)
+discount 3%,23.27,10000.0,300.0,max month 5 (94.9%)
+discount 8%,25.11,0.0,300.0,max month 5 (94.9%)
+caps ∝ ET0g (same total),24.1,10000.0,250.0,max month 3 (90.0%)
+water price 2.0,33.44,9100.0,300.0,max month 5 (94.9%)
+horizon 10 yr (60% of own Hmax),27.15,0.0,350.0,Hmax 1106
+horizon 20 yr (60% of own Hmax),16.88,10000.0,300.0,Hmax 2996
+M3 area criterion 30%,,,,project RMST 7.38 yr
+M3 area criterion 70%,,,,project RMST 7.41 yr
+M3 drought rain x0.7,,,,project RMST 7.39 yr
+M3 drought supply x0.85,,,,project RMST 7.45 yr
+M3 drought supply x0.5,,,,project RMST 7.27 yr
+"M3 base (3000 paths, for comparison)",,,,project RMST 7.38 yr

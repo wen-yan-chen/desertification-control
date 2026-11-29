@@ -1,0 +1,34 @@
+% Paper-ready scenario-parameter table (English). Requires booktabs and tabularx (already loaded in Paper/main.tex).
+% Evidence: fitted = estimated from data; transferred = taken from an external source; scenario = declared assumption.
+\begin{table}[htbp]
+\centering\scriptsize
+\caption{Scenario parameters: evidence, tested range and effect on headline results.}\label{tab:scenario-params}
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}c l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.15\linewidth} >{\raggedright\arraybackslash}p{0.15\linewidth} l >{\raggedright\arraybackslash}X@{}}
+\toprule
+Model & Symbol & Meaning & Base & Tested & Evidence & Effect \\ \midrule
+1 & $r$ & Intrinsic growth rate & 0.547 & bootstrap 0.335--1.168 & fitted & M2 NPC 18.0--47.1 M (new) \\
+1 & $d$ & Natural decay rate & 0.107 & bootstrap 0.077--0.202 & fitted & with $r$; $1-d/r$: 0.73--0.83 \\
+1 & $c$ & Transpiration coefficient & 1.0 & 0.7--1.2 & scenario & $V^*$ 16.2--21.3\% \\
+1 & $\eta_w$ & Irrigation efficiency & 0.75 & 0.65--0.85 & scenario & $V^*$ 16.7--19.1\% \\
+1 & $V_0$ & Initial cover of new stands & 2\% & 1--4\% & scenario & NPC +29\% / $-$19\% \\
+2 & $T$ & Planning horizon & 15 yr & 10 / 20 yr (new) & scenario & 10 yr: PV 0 MW; 20 yr: 10 MW \\
+2 & $i_d$ & Real discount rate & 5\% & 3 / 8\% (new) & scenario & 8\%: PV 0 MW \\
+2 & $\varphi$ & Ecological target share & 60\% & 0--100\% & scenario & marginal cost 23$\to$57 k CNY \\
+2 & $D^{\max}_t$ & Annual budget & 12 M CNY/yr & 9 / 15 M (new) & scenario & PV 5.5 / 10 MW \\
+2 & $Q^{\max}$ & Annual water cap & 1.5 M m$^3$/yr & $-$20\% / +10\% & scenario & NPC +9.7\% / $-$1.4\% \\
+2 & $Q^{\max}_m$ & Monthly canal caps & 0.03--0.24 M m$^3$ & rescaled; reshaped (new) & scenario & reshaped: tightest month Mar \\
+2 & $c_b$ & Planting capex & 52{,}500 CNY/ha & $\pm$25\% & transferred & NPC +18\% / $-$18\% \\
+2 & $c_m$, $c_{pm}$ & O\&M rates & 1{,}500 CNY/ha; 50 CNY/kW & $\pm$50\% & scenario & NPC +15\% / $-$16\% \\
+2 & $c_w$ & Water price & 1.0 CNY/m$^3$ & 2.0 (new) & scenario & NPC +32\% at 2.0 \\
+2 & $c_p$ & PV capex & 3{,}000 CNY/kW & $\pm$25\% & scenario & PV 0 MW / NPC $-$30\% \\
+2 & $p_e$ & PV tariff & 0.30 CNY/kWh & 0.15--0.40 & scenario & PV 0 MW if $p_e\le0.25$ \\
+2 & $e_0$ & First-year yield & 1{,}500 kWh/kW & equivalent to $p_e$ & scenario & acts via $p_e e_0$ \\
+3 & $\lambda_0$ & Storm rate & 0.25 /yr & 0.10--0.50 /yr & scenario & RMST 16.7 / 3.7 yr \\
+3 & $U$ & Loss per storm & U(0.10, 0.50) & mean 15--45\% & scenario & RMST 20.7 / 5.2 yr \\
+3 & $m_I$ & Irrigation multiplier & 1.0 & 0.8--1.2 & scenario & RMST 8.1 / 6.5 yr \\
+3 & $\rho$ & Warning threshold & 0.30$K$ & 0.20--0.40 K & scenario & RMST 17.1 / 4.4 yr \\
+3 & $V_{\mathrm{dead}}$ & Irreversible-loss threshold & none & 1--5\% (new) & scenario & recovered 99$\to$49 ha \\
+\bottomrule
+\end{tabularx}
+\end{table}

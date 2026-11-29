@@ -1,0 +1,6 @@
+case,r,d,x_star,Hmax,feasible,NPC_M,area,PV_kW,note
+adopted,0.547,0.107,0.804,2097.0,True,25.35,300.0,9500.0,
+LOSO without YT,0.958,0.168,0.825,2714.0,True,18.01,200.0,10000.0,
+bootstrap r-d P2.5,0.348,0.103,0.703,1501.0,True,47.06,600.0,3700.0,
+bootstrap r-d P50,0.554,0.104,0.812,2141.0,True,24.84,300.0,9500.0,
+bootstrap r-d P97.5,1.172,0.189,,,,,,,not runnable: Parameters outside supported invariant annual-step domain (vegetation_step requires r<=1)

@@ -1,0 +1,12 @@
+item,case_a,rmst_a,case_b,rmst_b,span
+单次损失均值 15% / 45%（0.25 次/年）,joint_rate_0.25_loss_0.15,20.68,joint_rate_0.25_loss_0.45,5.17,15.51
+风暴频率 0.10 / 0.50 次/年（均损 30%）,joint_rate_0.1_loss_0.3,16.65,joint_rate_0.5_loss_0.3,3.74,12.91
+预警阈值 0.20K / 0.40K,threshold_20pctK,17.08,threshold_40pctK,4.4,12.68
+风暴时点：年初 / 年末（基准）,storm_at_year_start,9.45,,,2.32
+申请水量 120% / 80%,water_120pct,8.08,water_80pct,6.54,1.54
+固定损失 30%,fixed_mean_loss,8.12,,,0.99
+取消干旱,no_drought,7.86,,,0.73
+气候：偏湿偏缓 / 平稳,wetter_calmer,8.2,stationary_reference,7.54,0.67
+批次间风暴独立,independent_cohort_storms,6.56,,,0.57
+取消旱年风暴放大,no_drought_storm_association,7.64,,,0.51
+仅风速趋势 / 仅降雨趋势,wind_trend_only,7.69,rain_trend_only,7.79,0.11

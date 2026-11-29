@@ -1,0 +1,358 @@
+% !TeX program = xelatex
+% 编译：在 Reports 目录运行两次 xelatex B13478_建模问题检查报告.tex
+\documentclass[9pt,a4paper]{extarticle}
+\usepackage[a4paper,top=15mm,bottom=14mm,left=14mm,right=14mm,headheight=19pt,headsep=6pt,footskip=9mm]{geometry}
+\usepackage{xeCJK,fontspec,amsmath,amssymb,bm,graphicx,booktabs,tabularx,xltabular,array,enumitem,fancyhdr,lastpage,tikz,float,caption}
+\usepackage[table]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\setsansfont{Hiragino Sans GB}
+\setCJKmainfont{Songti SC}[BoldFont=Hiragino Sans GB W6,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{Hiragino Sans GB W3}[BoldFont=Hiragino Sans GB W6]
+\setCJKmonofont{Hiragino Sans GB W3}
+
+\definecolor{Navy}{HTML}{1B2A4A}\definecolor{NavyL}{HTML}{2A406C}
+\definecolor{Crimson}{HTML}{B03A2E}\definecolor{CrimsonBg}{HTML}{FBEDEC}
+\definecolor{Amber}{HTML}{B9770E}\definecolor{AmberBg}{HTML}{FEF5E7}\definecolor{AmberBorder}{HTML}{F5CBA7}
+\definecolor{Steel}{HTML}{21618C}\definecolor{SteelBg}{HTML}{EBF5FB}\definecolor{SteelBorder}{HTML}{AED6F1}
+\definecolor{Teal}{HTML}{1E8449}\definecolor{TealBg}{HTML}{EAFAF1}
+\definecolor{Slate}{HTML}{566573}\definecolor{SoftGray}{HTML}{F6F8FA}\definecolor{LineGray}{HTML}{D5D8DC}
+
+\linespread{1.2}\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\setlist[itemize]{leftmargin=1.35em,itemsep=1.5pt,topsep=1.5pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.5em,itemsep=1.5pt,topsep=1.5pt,parsep=0pt}
+\graphicspath{{audit_figs/}}
+\captionsetup{font=scriptsize,labelfont=bf,labelsep=quad}\renewcommand{\figurename}{图}
+
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{LineGray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\scriptsize\sffamily\color{Slate} B13478 论文建模问题检查报告（修订版）}
+\fancyhead[R]{\scriptsize\sffamily\color{Slate} 根据仓库代码与结果重新核对}
+\fancyfoot[L]{\scriptsize\sffamily\color{Slate} 配套文件：\texttt{B13478王一鸣\_章嘉睿\_张瑞淇\_高亮批注副本.pdf}}
+\fancyfoot[R]{\scriptsize\sffamily\color{Navy} 第 \thepage\ 页 / 共 \pageref{LastPage}\ 页}
+
+\newcommand{\SectionBar}[3]{\par\vspace{4pt}\noindent\begin{tikzpicture}[baseline=(p.base)]\node[fill=#1,text=white,rounded corners=2pt,inner xsep=5pt,inner ysep=2pt,font=\sffamily\bfseries\scriptsize](p){#2};\end{tikzpicture}\hspace{5pt}{\normalsize\sffamily\bfseries\color{Navy}#3}\par\vspace{-3pt}\noindent{\color{#1}\rule{\linewidth}{1.1pt}}\par\vspace{3pt}}
+\newcommand{\Tag}[2]{\tikz[baseline=(n.base)]{\node[fill=#1!10,draw=#1!60,text=#1,rounded corners=5pt,inner xsep=4pt,inner ysep=1.1pt,font=\sffamily\scriptsize](n){#2};}}
+\newtcolorbox{IssueBox}[3]{enhanced,breakable,colback=white,colframe=LineGray,borderline west={2.8pt}{0pt}{#1},boxrule=0.45pt,arc=2.5pt,left=7pt,right=7pt,top=5pt,bottom=5pt,before skip=4pt,after skip=5pt,title={\sffamily\bfseries\small\color{Navy}#2\hfill #3},colbacktitle=white,coltitle=Navy,attach title to upper=\par\vspace{1pt}}
+\newcommand{\Field}[2]{\par\vspace{1.5pt}{\sffamily\bfseries\footnotesize\color{Navy}#1}\quad #2}
+\newcommand{\Effect}[1]{\begin{tcolorbox}[enhanced,colback=CrimsonBg,colframe=CrimsonBg,arc=2pt,left=5pt,right=5pt,top=3pt,bottom=3pt,before skip=3pt,after skip=2pt,boxrule=0pt]\footnotesize\textbf{\sffamily 影响：}#1\end{tcolorbox}}
+\newcommand{\Fix}[1]{\begin{tcolorbox}[enhanced,colback=TealBg,colframe=TealBg,arc=2pt,left=5pt,right=5pt,top=3pt,bottom=3pt,before skip=2pt,after skip=0pt,boxrule=0pt]\footnotesize\textbf{\sffamily 建议：}#1\end{tcolorbox}}
+\newcommand{\Note}[2][SteelBg]{\begin{tcolorbox}[enhanced,colback=#1,colframe=LineGray,boxrule=0.45pt,arc=2.5pt,left=7pt,right=7pt,top=4pt,bottom=4pt,before skip=3pt,after skip=4pt]\footnotesize #2\end{tcolorbox}}
+\newcommand{\Fig}[2]{\begin{figure}[H]\centering\includegraphics[width=\linewidth]{#1.png}\caption{#2}\label{fig:#1}\end{figure}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+\begin{document}
+\thispagestyle{empty}
+\begin{tcolorbox}[enhanced,colback=Navy,colframe=Navy,arc=4pt,left=12pt,right=12pt,top=9pt,bottom=9pt,interior style={left color=Navy,right color=NavyL},before skip=0pt,after skip=6pt]
+{\scriptsize\sffamily\color{SteelBorder} MODELING REVIEW · REVISED EDITION}\par\vspace{1pt}
+{\Large\sffamily\bfseries\color{white} B13478 论文建模问题检查报告（修订版）}\par\vspace{4pt}
+{\footnotesize\color{SteelBg} 审阅对象：\textit{Holding the Green Line: Coupled Water--Cover Dynamics, Cohort Optimization, and Compound-Hazard Resilience}（王一鸣、章嘉睿、张瑞淇）。\\
+这一版是在上一版检查意见的基础上重新核对过的：所有数字都重新算了一遍，另外补跑了几组模型实验。上一版里站不住或者说过头的地方已经删掉或改掉了，具体改了哪些见附录 A。}
+\end{tcolorbox}
+
+\SectionBar{Navy}{0}{我们是怎么查的}
+\begin{itemize}\footnotesize
+\item \textbf{看了什么}：论文 PDF 和 LaTeX 源码、\texttt{Code/} 里的模型代码、\texttt{Data/v7/} 下的输入和说明文件、\texttt{Results/v7/} 下的结果表。
+\item \textbf{怎么核对}：数字都从结果表或代码重新算；需要补实验的地方，直接调用仓库里的 M2 优化和 M3 模拟函数，先确认能把论文的基准结果原样跑出来（例如 M3 的 7.131 年、恢复 99.23 ha），再一次只改一个设定。
+\item \textbf{统计上怎么算“显著”}：M1 的测试集只有 21 个点（7 个站 × 2023--2025 三年），所以我们按站点做自助抽样（4,000 次）给出 95\% 区间；区间不包含 0 才算显著。
+\item \textbf{问题怎么分级}：\textbf{一级}是会动摇结论、或者让题目要求没完全做到的；\textbf{二级}是加了不少复杂度、但不影响主要结论的；\textbf{三级}是写法、符号和前后一致的问题。每一条都写明了改它需不需要新数据、要不要重跑模型。
+\end{itemize}
+
+\SectionBar{Navy}{1}{结论摘要}
+\Fig{fig1_overview}{问题分布。行为严重程度，列为所属模型；卡片右下角为所需条件。}
+\Note{\textbf{\sffamily 一句话总结：}模型底子是扎实的，数据处理规范、代码能复现、三个模型之间状态是真正接上的。问题主要出在“怎么呈现结论”上——很多关键数字是在某一组假设下算出来的，但正文和摘要把它们当成了确定的结果。
+\begin{enumerate}
+\item \textbf{最需要补的是情景参数分布表（S1）。}5 月用水占 95\%、9.5 MW 光伏、7.1 年触发预警、保留 65.5\% 效益，这些都只是基准情景下的值。我们整理出的 49 个参数里有 39 个是设定的；而且论文没动过的贴现率、规划期、水价、月上限形状，一改就会改变光伏建不建、哪个月最缺水。
+\item \textbf{M1 的 $r$ 和 $d$ 单独看很不稳，但它们的比值（平衡点）还算稳（S2）。}问题在于这个不确定性没有传到 M2：换一组同样说得过去的 $(r,d)$，M2 的净现值会在 18.0 到 47.1 M 元之间变，比论文做过的任何一项敏感性都大。
+\item \textbf{M1 的逐年预测确实比不过“直接用去年的值”。}我们按规范方法试了几种改法，最好的也只把差距缩小到 0.0011，而且不显著。现有数据量不够，建议换一种验证方式（见“M1 逐年预测”专题）。
+\item \textbf{“灾后能恢复 99 ha”依赖一个隐含假设：林子永远不会彻底死掉（S3）。}如果覆盖度掉到 2\% 以下就算死，结论基本不变；如果门槛是 5\%，恢复面积只剩 49 ha，效益比例降到 51.6\%。
+\item \textbf{上一版有两条说法不成立。}一是“预算不让电费回流，所以人为造出了 60\% 拐点”——我们放开这个限制重跑，成本几乎没变。二是“改进后方向准确率从 42.9\% 升到 61.9\%”——那个结果是在测试集上挑参数挑出来的，规范重做后改进不显著。
+\end{enumerate}}
+
+% ================= 一级 =================
+\clearpage
+\SectionBar{Crimson}{一级}{会动摇结论、或者题目没完全做到的问题}
+
+\begin{IssueBox}{Crimson}{S1\quad 很多关键数字其实取决于设定，但论文没把设定集中列出来}{\Tag{Teal}{不需要新数据 · 不用重跑}}
+\Field{现在的情况}{仓库里的 \texttt{scenario.json} 自己就标了 \texttt{formal\_model\_ready: false}，两份输入说明也写明了：M2、M3 的预算、价格、供水和灾害参数都是设定的。但论文里，表 4 的月供水上限只写了一个范围（30,000--240,000 m$^3$），没列出 12 个月各是多少；18 个灌溉方案只用一句话带过；M3 大约 14 个灾害和气候参数（风暴频率、损失范围、干旱概率、几个干旱乘子、气候趋势、预警阈值等）只在正文里提了一下，没有参数表。}
+\Field{为什么说取决于设定}{\textbf{(a) 5 月最缺水}：灌溉量是按各月蒸散比例分下去的，第 8 年 4、5、6 月的用水分别占上限的 88.7\%、94.9\%、87.3\%；“需求 / 上限”的比值 4 月是 10.1、5 月是 10.8（图~\ref{fig:fig3_scenarios}a）。所以 5 月最紧，是因为 5 月上限相对定得偏低，不是数据告诉我们的。\textbf{(b) 光伏}：代码里自己算过盈亏平衡电价，第 1--4 年建是 0.253--0.293 元/kWh，第 5 年建就要 0.312，超过了基准电价 0.30。电价降到 0.15 或造价涨到 3,750 元/kW，光伏直接变成 0（净现值 +9.8\%）；电价到 0.40，净现值反而降 43.7\%（图~\ref{fig:fig3_scenarios}b）。\textbf{(c) M3}：换不同的风暴频率和损失，项目预警时间在 2.8 到 41.8 年之间；预警阈值取 $0.2K$ 或 $0.4K$，分别是 17.1 年和 4.4 年（图~\ref{fig:fig3_scenarios}c）。}
+\Effect{摘要和政策信里的数字其实都是“有条件成立”的，但读者分不清哪些是数据算出来的、哪些是假设定出来的。公平地说，论文结果部分已经报了一部分范围，主要问题是没有集中摆出来，摘要又只写了基准值。}
+\Fix{按本报告“情景参数分类与参数分布表”一节补一张参数分布表（正文放 21 个关键参数，附录放全部 49 个）；摘要改成“基准值 + 区间 + 前提”，比如“电价高于约 0.29 元/kWh 时才值得建光伏”；附录列出 12 个月上限和 18 个方案。}
+\end{IssueBox}
+
+\begin{IssueBox}{Crimson}{S2\quad M1 的 $r$、$d$ 定得不稳，而且这个不确定性没传到 M2/M3}{\Tag{Teal}{不需要新数据 · 要重跑 M2/M3}}
+\Field{现在的情况}{$r$ 和 $d$ 是用 7 个绿洲站、49 对相邻年份拟合的。这些站的 $x=V/K$ 基本都在 0.62--0.90 之间（大部分在 0.70--0.88），在这个范围里“生长项” $x(1-x)$ 和“衰减项” $x$ 几乎同步变化，相关系数 0.99，很难把两者分开估。}
+\Field{具体有多不稳}{仓库里已有 300 次按站点的自助抽样结果：$r$ 和 $d$ 的相关系数 0.98；$r$ 的 95\% 区间是 0.335--1.168，其中有 13.7\% 的样本 $r>1$，这在代码里是不允许的，根本跑不起来。不过二者的比值比较稳：平衡点 $1-d/r$ 的区间是 0.729--0.834。去掉于田站重新拟合，$(r,d)$ 变成 (0.958, 0.168)，平衡点只从 0.804 变到 0.825（图~\ref{fig:fig2_m1}b）。换句话说，长期能长到多高比较确定，但新林子长得多快很不确定。}
+\Effect{我们用同一个生态目标（1,258 ha·yr）重跑了 M2：用论文的参数是 25.35 M 元（300 ha、9.5 MW）；用去掉于田站的参数是 18.01 M（200 ha、10 MW）；用自助抽样中“长得慢”的一端（$r-d$ 的 2.5\% 分位）是 47.06 M（600 ha、3.7 MW）。这个 $-29\%$ 到 $+86\%$ 的变化，比论文做过的任何一项 M2 敏感性都大（图~\ref{fig:fig3_scenarios}b 橙色）。论文表 3 报了自助区间，但没有往下传。}
+\Fix{M2（以及通过 M2 传到 M3）至少再跑两组参数：去掉于田站的、自助抽样分位数的；也可以考虑直接用平衡点和 $r-d$ 这两个比较稳的量来参数化。逐年预测的问题见“M1 逐年预测”专题。}
+\end{IssueBox}
+
+\begin{IssueBox}{Crimson}{S3\quad “灾后能恢复”这个结论，前提是林子永远不会彻底死掉}{\Tag{Teal}{不需要新数据 · 要重跑 M3}}
+\Field{现在的情况}{M3 里风暴只是把覆盖度乘上一个 $(1-U)$，所以覆盖度永远不会变成 0；只要还在浇水，覆盖度低的时候增长率大约是 $r-d\approx0.44$/年，任何林子都能慢慢长回来。模型里没有“死亡门槛”，也没有补植的决策和成本。}
+\Field{我们补跑了什么}{用同样的 6,000 条路径和同一个随机种子，加了一条规则：覆盖度一旦低于某个门槛，就算这片林子死了、不再补种（图~\ref{fig:fig4_checks}b）。门槛取 1\%、2\%（正好等于新种林子的初始覆盖）、3\%、5\% 时，第 50 年恢复的面积分别是 99.0、96.7、88.1、49.1 ha（论文是 99.2 ha），累计效益占无灾情景的比例是 65.4\%、64.9\%、62.9\%、51.6\%（论文是 65.5\%）。预警时间不变，还是 7.13 年，因为第一次跌破警戒线比死亡来得早。}
+\Effect{如果真实的死亡门槛在 2\% 左右或更低，论文结论基本没问题；如果到了 5\%，“恢复能力强”就站不住了。另外还有一个可能的问题：$d$ 是用包含灾年的历史数据拟合的，M3 又额外加了风暴，灾害损失可能有一部分被算了两次。仓库的 M3 说明文件里承认过这一点，但论文正文没提，现有数据也没法量化。}
+\Fix{加一组“死亡门槛”情景（可以直接用我们这次的结果），把 99 ha 和 65.5\% 写成“在林子不会彻底死亡的假设下”；正文提一句 $d$ 和灾害项可能有重叠。}
+\end{IssueBox}
+
+\Fig{fig4_checks}{本次补做的两组验证。(a) M2 预算口径：允许光伏收入抵减预算后的净现值与光伏容量；(b) M3 不可逆损失阈值对恢复面积与累计效益的影响。}
+
+\begin{IssueBox}{Crimson}{S4\quad 题目要的“植被—水分—风沙相互作用”，M1 只做了单向的一半}{\Tag{Amber}{受数据限制 · 可以做情景}}
+\Field{现在的情况}{M1 把风损项删掉了，依据是 18 项检验里只有 1 项显著（\texttt{wind\_term\_test.csv}）。现在风只通过蒸散起作用：风速大 20\%，生长季蒸散多 7.7\%，300 mm 下长期覆盖从 17.9\% 降到 17.2\%。沙暴露指数 $S=E(1-V/K)$ 只是算出来看的，不会反过来影响植被或土壤水；真正的风沙破坏放在 M3 的风暴里。}
+\Effect{删风损项的理由本身没问题——作者也写了“检测不到不等于没有影响”。但要注意，0.7 个百分点是“只让风影响蒸散”这个选择的结果，不能拿来说明风沙影响很小。题目要求的“相互作用”，M1 里只有“风→需水”和“覆盖→暴露”两条单向的线。}
+\Fix{没有输沙和沙埋的观测数据，双向耦合没法标定。能做的是：(a) 正文讲清楚 M1 和 M3 怎么分工，说明 0.7 个百分点代表什么；(b) 如果想展示耦合，可以加一个情景化的风损项（比如 $kE(1-V/K)V$，$k$ 取几个情景值）当敏感性，而不是当成标定结果。}
+\end{IssueBox}
+
+\Fig{fig3_scenarios}{关键结论对情景设定的依赖。(a) 第 8 年各月渠系占用率与月上限；(b) 固定生态目标下 M2 净现值对各参数的敏感性，橙色为本次新增的 M1 参数传递；(c) M3 项目 RMST(50) 随风暴频率与损失的变化。}
+
+% ================= 第3节 M1 预测 =================
+\clearpage
+\SectionBar{Crimson}{专题}{M1 逐年预测为什么不好，能怎么改}
+\textbf{\sffamily 3.1 为什么不好}\quad 2023--2025 这 21 个点，模型平均预测偏低 0.040；只有于田站偏高（+0.030），其余 6 个站都偏低，且末站最多（$-0.084$，图~\ref{fig:fig2_m1}a）。原因主要有三个：
+\begin{enumerate}\footnotesize
+\item \textbf{测试期和训练期不一样}：训练期这些站平均每年略降（$\Delta x=-0.005$），测试期却普遍在变绿（+0.027）。
+\item \textbf{模型总想把站点拉回平衡点}：模型的平衡点是 $0.804K$，而测试期 76\% 的点已经在这之上，模型就会预测“回落”。顺便说一句，这不是“$K$ 定低了”造成的：我们把 $K$ 的系数从 1.15 改到 1.25、1.35、1.50 重新拟合，误差一点没变，$K$ 的变化全被 $r$、$d$ 吸收了。
+\item \textbf{没用到逐年的天气}：标定和预测都假设水分完全满足（$\overline W=1$），每年天气的好坏全落进了误差里。
+\end{enumerate}
+
+\textbf{\sffamily 3.2 我们试了哪些改法}\quad 为了避免“看着答案调参数”，正则化参数只用训练集选（每次留出一个站做交叉验证，最后选出 0.1），测试集只用一次。加天气的方案用的是“被预测那一年”的降水和蒸散距平，所以严格说这是“已知当年天气的回算”，不是提前一年的预报。
+\Fig{fig2_m1}{M1 诊断。(a) 测试期各站平均偏差；(b) 自助样本中 $r$ 与 $d$ 的分布，虚线为等平衡点线；(c) 各方案与“沿用上年值”的 RMSE 差值及 95\% 整群自助区间。}
+{\footnotesize\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}L{0.34\linewidth}rrcY@{}}
+\toprule
+\rowcolor{Navy}\leavevmode\color{white}\sffamily 方案 & \leavevmode\color{white}\sffamily RMSE & \leavevmode\color{white}\sffamily 差值 [95\% 区间] & \leavevmode\color{white}\sffamily 方向一致 & \leavevmode\color{white}\sffamily 说明 \\ \midrule
+沿用上年值（基准） & 0.0536 & — & — & 预测 $x_{t+1}=x_t$ \\
+原模型 & 0.0635 & +0.0098 [$-$0.0045, 0.0250] & 9/21 & 论文结果 \\
+滚动更新 $K$ & 0.0604 & +0.0068 [$-$0.0057, 0.0196] & 9/21 & 仅适用于回算 \\
+OLS + 气象距平 & 0.0602 & +0.0065 [$-$0.0067, 0.0194] & 8/21 & 气象系数 $t=1.85$（降水）、$-1.07$（ET$_{0g}$） \\
+岭回归（$\lambda=0.1$） & 0.0574 & +0.0038 [$-$0.0040, 0.0126] & 8/21 & $r$ 收缩至 0.26，向基准靠拢 \\
+岭回归 + 气象距平 & 0.0556 & +0.0019 [$-$0.0063, 0.0095] & 14/21 & \\
+岭回归 + 气象距平 + 滚动 $K$ & 0.0547 & +0.0011 [$-$0.0066, 0.0079] & 13/21 & 13/21 相对 50\% 单侧 $p=0.19$ \\
+联合 CON1--3 标定 & 0.0592 & +0.0056 [$-$0.0066, 0.0188] & 9/21 & 像元按后期变绿筛选；$K_{\mathrm{cohort}}$ 在固定 $(r,d)$ 下估计，存在循环 \\
+\bottomrule
+\end{tabularx}}
+
+\textbf{\sffamily 3.3 怎么看这些结果}\quad 没有哪一种改法显著好于（或差于）“直接用去年的值”，方向判断的准确率也没有显著差别。岭回归看起来有改善，主要是因为它把模型“往回拉”的力度削弱了，效果上更接近“沿用去年的值”，并不是更懂机理了；天气项在训练集里的证据也偏弱。联合 CON1--3 像元确实能缓解共线性，但这些像元是挑“后来变绿了的”选出来的，$K_{\mathrm{cohort}}$ 又是在固定 $(r,d)$ 下估的，有点循环论证，不适合拿来当标定依据。
+
+\Note[TealBg]{\textbf{\sffamily 3.4 我们的建议}
+\begin{itemize}
+\item \textbf{能做的（不需要新数据）}：(1) 正文直接承认逐年预测比不过持续性，把验证重点放到和 M1 用途（比较不同方案）对得上的地方：长期平衡水平、多年连续推演（论文已有）、CON4 空间诊断（仓库里已经有，迁移 $R^2=0.318$，均值基准 $-0.016$，记得说明像元是挑过的）；(2) 把“岭回归 + 天气距平”作为回算的稳健性检查报出来，注明是已知当年天气的回算；(3) 按 S2 把 $(r,d)$ 的不确定性传到 M2/M3；(4) 参数化可以改成平衡点和 $r-d$，并报告它们的区间。
+\item \textbf{做不到的}：靠现有 7 个站 × 8 年的数据，让逐年预测显著好过“沿用去年的值”——测试只有 21 个点，年际信号也弱，数据量撑不起来。另外“滚动更新 $K$”只能用在回算里，做长期情景时 $K$ 还是得固定或者另设情景。
+\end{itemize}}
+
+% ================= 二级 =================
+\clearpage
+\SectionBar{Amber}{二级}{加了复杂度、但不影响主要结论的地方}
+\begin{IssueBox}{Amber}{M1\quad 365 天的日步长和几个参数其实没起作用；长期覆盖度可以直接写出公式}{\Tag{Teal}{不需要新数据}}
+\Field{现在的情况}{论文说用日步长是为了不把干旱期“平均掉”。但代码（\texttt{v7\_m1\_water.py} 第 4--5、55--72 行）的输入是 12 个月的多年平均气候，每个月的降雨、灌溉和需水是按天数平均分下去的，一天和另一天没有区别，所以并不存在降雨脉冲。}
+\Field{我们发现}{(a) 根区容量 $C$（30--150 mm）和无胁迫比例 $p$（0.3--0.7）对长期覆盖度的影响小于 $10^{-6}$ 个百分点，只改变土壤里存多少水（论文自己也提到了）；放到 M2 里，$C$ 只让净现值变 +1.7\% / $-0.8\%$，也就是只影响前几年。(b) 原因很简单：沙漠里水桶装不满、不会溢出，一年进来的有效水最终都被蒸腾掉了。这样长期覆盖度可以直接解出来：
+\[ V^*=\frac{rS}{d\,a+rS/K},\qquad S=\alpha_P P+\eta_w I,\qquad a=\frac{2c\,\mathrm{ET}_{0g}}{V_{\mathrm{full}}}. \]
+代入 $P=52.2$、$\mathrm{ET}_{0g}=1{,}190.8$ mm/yr，300 mm 和 600 mm 下分别得到 17.9351\% 和 24.1397\%，和模拟结果一模一样；$c$、$\eta_w$、$\alpha_P$、$V_{\mathrm{full}}$ 的敏感性也全对得上。(c) $c$ 和 $V_{\mathrm{full}}$ 永远以 $c/V_{\mathrm{full}}$ 的形式出现（$V_{\mathrm{full}}=69.4$ 等价于 $c=0.9595$），分不开；公式里的 $\min(1,\cdot)$ 在所有情景里一次都没触发过（覆盖度最高 30.6\%，$2V/V_{\mathrm{full}}=0.919$）。}
+\Fix{正文用这个公式解释“长期覆盖度只看供水和需水的比，和 $C$、$p$ 无关”，比讲 365 天循环直观得多；日步长可以保留，但要改说它是数值上的细分，或者干脆改成月步长；$c$ 和 $V_{\mathrm{full}}$ 合并成一个需水斜率。}
+\end{IssueBox}
+
+\begin{IssueBox}{Amber}{M2\quad 有几条约束从没起作用，有个量小到可以忽略，预算口径也要说清楚}{\Tag{Teal}{不需要新数据}}
+\Field{我们发现}{(a) \textbf{劳力}：最忙的第 2 年也只用了上限的 46.0\%，第 5--15 年只有 8.3\%，把上限砍一半结果都不变；\textbf{土地}只用了 26.6\%（图~\ref{fig:fig5_complexity}b）。不过题目要求考虑劳动力，保留是对的，注明一句“这条约束没起作用”就行。(b) \textbf{光伏清洗水}一年只有 190 m$^3$，占总用水的 0.018\%，就算放大 10 倍也不到 0.2\%；假设 4 里专门写“缺水时优先保清洗水”，对结果没有任何影响。(c) \textbf{整数规划}：地块改成 25 ha 一块，净现值只变 $-0.22\%$；真正有影响的是只能从 18 个方案里选（只允许恒定配额会贵 6.65\%），这一点论文在弱点里已经说了。另外，求解器允许 0.2\% 的误差，80\% 目标重跑一次得到 5.2 MW（存档结果是 5.3 MW），成本一样，所以光伏容量差个 0.1 MW 不用较真。(d) \textbf{预算口径}：正文说光伏收入“补贴”林带，但约束是按毛支出算的，收入不能拿来花，两边说法不一致。我们放开这条限制重跑（图~\ref{fig:fig4_checks}a）：60\% 目标成本 25.35 → 25.35 / 25.17 M，80\% 目标 40.52 → 40.52 / 40.36 M，100\% 目标 64.42 → 约 64.0 M；80\% 目标真正卡住的是 5 月供水上限和第 1 年的新植面积上限。所以 60\% 附近的拐点和预算口径无关，这个结果反而可以写进论文当稳健性证据。(e) \textbf{期末边界}：模型不算光伏残值，第 5 年以后建的光伏在 15 年内收不回本，所以光伏只在前 4 年建。如果把残值算进去，光伏会更划算，也就是说 9.5 MW 是偏保守的。}
+\Fix{清洗水那条规则和参数可以删掉，或者注明量级可忽略；注明劳力、土地约束没起作用；正文交代预算口径，并引用上面的复算；说明光伏只在前期建是规划期截断造成的。}
+\end{IssueBox}
+
+\begin{IssueBox}{Amber}{M3\quad 二维马尔可夫链只是在核对计算，不是独立验证}{\Tag{Teal}{无需新数据}}
+{\footnotesize\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}Ycc@{}}\toprule
+\rowcolor{SoftGray} 评估内容 & 蒙特卡洛（6,000 路径） & 平稳马尔可夫链 \\ \midrule
+气候趋势（非平稳） & 支持 & 不支持（代码要求趋势为 0） \\
+多批次与项目级判据 & 支持 & 不支持（逐批次计算） \\
+越线后的恢复 & 支持 & 不支持（越线即吸收） \\
+50 年累计覆盖效益 & 支持 & 不支持 \\
+平稳条件下单批次首次越线概率 & 支持 & 支持：最细网格 9/9 落入 MC 95\% 区间，最大差 1.05 pp；网格加密变化 $\le$0.04 pp，冲击节点加密 $\le$0.20 pp \\ \bottomrule
+\end{tabularx}}
+\Field{怎么看}{论文正文其实已经说了这条链只用来核对平稳情况。要改的是两处：一是摘要里的 “cross-checked” 和关键词把它抬得太高；二是正文的 “independent” 容易误解——它和蒙特卡洛用的是同一套 M1 和配水函数，独立的只是计算方法，不是模型本身。仓库的 \texttt{validation\_summary.json} 也写了“数值一致不等于经验验证”。}
+\Fix{关键词里去掉，摘要不再强调；正文留一段，网格和收敛的细节放附录。}
+\end{IssueBox}
+
+\Fig{fig5_complexity}{(a) M1 长期平衡覆盖度对各参数的响应（300 mm/yr）；(b) M2 基准方案的约束占用率。}
+
+% ================= 三级 =================
+\SectionBar{Steel}{三级}{写法、符号和前后一致}
+\begin{IssueBox}{Steel}{R1\quad 有几处公式可以换成更好懂的写法}{\Tag{Teal}{无需新数据}}
+{\footnotesize\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}L{0.25\linewidth}L{0.33\linewidth}Y@{}}\toprule
+\rowcolor{SoftGray} 位置 & 原写法 & 建议写法 \\ \midrule
+Eq.(9) 生态效益 & $H=\sum_{t=1}^{T}\sum_{s\le t,\,p\in\mathcal P}a_{s,p}V_{s,p,t}/K$，并附 $(M,\overline W)=\mathcal W(\cdot)$ & 方案曲线已预先模拟，可记 $H=\sum_k e_k n_k$，$e_k=\Delta_A\sum_{t\ge s_k}V_k(t-s_k)/K$ 为每个地块的预计算得分，并用小表列出典型方案的 $e_k$ \\
+Eq.(10)--(11) 资金与贴现 & $R_t$ 中嵌套 $\sum_{s<t}$，再代入两套贴现因子 & 每个决策列给出全周期净现值系数 $c_k$，目标写为 $N=\sum_k c_k n_k$；同时补出正文缺失的 $Q_t=\sum_k 10\Delta_A q_{k,t}n_k+w_cP_t^{\mathrm{op}}$、$Q_{t,m}$ 与 $L_t=\ell_b a_t+\ell_m A_t+\ell_p y_t+\ell_{pm}P_t^{\mathrm{op}}$ \\
+Eq.(12) 复合风暴 & 条件泊松率含 $\gamma^{D_t^{\mathrm{dr}}}$，留存率为上限随机的连乘 & 分两步叙述：旱年风暴率乘 1.5；当年发生 $N_t$ 次，每次保留 $1-U$，$N_t=0$ 时留存率为 1；并更换与 Eq.(6) 重名的 $\gamma$ \\
+Eq.(6)--(8) & 完整 Penman--Monteith 公式；最小二乘拆为两式 & Eq.(6) 仅用于计算风速缩放下的 ET$_0$ 比值，可移入附录并在正文给出结论（+20\% 风速 → ET$_{0g}$ +7.7\%）；回归合并为 $\Delta x=rz_1-dz_2+\varepsilon$ \\
+M1 平衡状态 & 只给数值结果 & 增加 M1 节中的闭式解 $V^*$ \\ \bottomrule
+\end{tabularx}}
+\end{IssueBox}
+
+\begin{IssueBox}{Steel}{R2\quad 同一个符号在不同地方代表不同东西（11 组）}{\Tag{Teal}{无需新数据}}
+{\footnotesize\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}cL{0.27\linewidth}L{0.27\linewidth}Y@{}}\toprule
+\rowcolor{SoftGray} 符号 & 用法一 & 用法二（及三） & 建议 \\ \midrule
+$R_t$ & M2 光伏收入（Eq.10） & M3 风暴留存率（Eq.12） & $\mathit{Rev}_t$；$\rho_t$ \\
+$Q$ & M1 日溢流 $Q_j$（Eq.3） & M2 年/月取水 $Q_t$、$Q_{t,m}$ & $O_j$；$W^{\mathrm{use}}_t$ \\
+$D$ & M1 日需水 $D_j$ & M2 毛支出 $D_t$；M3 干旱状态 $D_t^{\mathrm{dr}}$ & $\mathit{Dem}_j$；$E_t^{\mathrm{gross}}$；$I_t^{\mathrm{dr}}$ \\
+$N$ & M2 净现值 $N$（Eq.11） & M3 风暴次数 $N_t$ & $\mathit{NPC}$；$N_t$ \\
+$\gamma$ & Eq.(6) 干湿表常数 & Eq.(12) 旱年风暴乘子 & 后者改为 $\kappa$ \\
+$T$ & M1 气温 $T_j$（另有蒸腾 $T_{a,j}$） & M2 规划期 $T$ & 气温 $\theta_j$ 或规划期 $T_{\mathrm H}$ \\
+$V_0$ & M1/M2 新植初始覆盖 2\% & M3 继承批次初始覆盖 17.1\% 等 & M3 用 $V_{j,0}$ \\
+$j$ & M1 日序号 & M3 批次序号（符号表第 1 行） & 批次用 $k$ \\
+$s$ & M1 Eq.(7) 站点 & M2 建植年份 & 站点用 $i$ \\
+$p$ & M1 无胁迫比例（Eq.4） & M2 方案序号 $p\in\mathcal P$ & 比例用 $\theta$ \\
+$\alpha_P$ / $\alpha_p$ & M1 降雨有效率 & M2 光伏占地系数 & 后者用 $\phi_{\mathrm{PV}}$ \\ \bottomrule
+\end{tabularx}}
+\end{IssueBox}
+
+\begin{IssueBox}{Steel}{R3\quad 公式和代码对不上、引用和文字的小问题}{\Tag{Teal}{无需新数据}}
+\begin{itemize}\footnotesize
+\item Eq.(4) 以入流前的 $M_j$ 定义 $K_s$，Eq.(3) 中 $\min(M,\cdot)$ 的 $M$ 未标下标；Algorithm 1 与代码（\texttt{v7\_m1\_water.py} 第 65--69 行）使用入流并扣除溢流后的蓄水。建议定义 $\widetilde M_j=\min(C,M_j+\alpha_PP_j+\eta_wI_j)$ 并在 Eq.(3)--(4) 中统一使用。
+\item Eq.(4) 中系数 2 无出处说明；由于截断从未触发，可直接写成线性斜率并说明其含义。
+\item 表 3 中 $\eta_w$、$\alpha_P$ 的数值后附 FAO-56 引用，易被理解为数值取自 FAO-56；代码注释（第 6 行）说明 FAO-56 只提供结构。建议标为“假设；结构参照 FAO-56”。
+\item 假设 1：“And the difference inner the green belt does not effect integrated model establishing.” 存在语法错误，可改为 “Within-belt spatial heterogeneity is neglected at the section scale.”
+\item 时间轴：M1 情景标为 2026--2050，M2 为第 1--15 年，M3 为完工后第 $t$ 年，建议统一标注。
+\item 政策信整体采用条件式表述（“conditional on reliable water deliveries…”“If PV fails to break even…”），但 “Baseline May demand reaches 95\%” 与 65.5\% 以确定值给出，建议补充其情景前提。
+\item 仓库文档：\texttt{Data/v7/m2\_inputs/README.md} 第 29 行写 12 个月上限“合计 160 万 m$^3$”，实际合计 150 万 m$^3$（与年上限相等）。不影响论文，但建议更正。
+\end{itemize}
+\end{IssueBox}
+
+% ================= 情景表 =================
+\clearpage
+\SectionBar{Teal}{重点}{情景参数分类与参数分布表}
+\Note{\textbf{\sffamily 为什么这部分最值得补。}渠系每个月能供多少水、造林和光伏要花多少钱、电价多少、风暴多频繁多厉害——这些在当地都拿不到实测数据，只能自己设。设定本身没错，问题是读者看不出哪些结论是数据说的、哪些是假设定的。一张参数分布表要回答三件事：(1) 每个参数是从哪来的；(2) 在合理范围内变一变，结论会怎么变；(3) 哪些结论怎么变都成立，哪些只在特定条件下成立，条件的分界点在哪。}
+
+\textbf{\sffamily 1. 怎么分类}
+\begin{itemize}\footnotesize
+\item \textbf{按来源分四类}：A 用本研究数据拟合出来的；B 从文献、标准或别的项目借来的；C 没有直接依据、自己设定的；D 数值计算用的设置（地块大小、路径数等），不代表实际的物理或经济量。
+\item \textbf{按影响分四档}：\textcolor{Crimson}{\textbf{高}}——会改变决策（光伏建不建、种多少面积），或者净现值变 10\% 以上、预警时间变 5 年以上、长期覆盖变 3 个百分点以上；\textcolor{Amber}{\textbf{中}}——净现值变 2--10\%、预警时间变 1--5 年或覆盖变 1--3 个百分点；低——比这还小；\textcolor{Steel}{未测}——论文和我们都还没动过。
+\item \textbf{取值范围}：尽量沿用论文或代码里已经试过的范围，这样可以直接引用现成结果；论文没试、但代码能跑的，我们补跑了，表里标“本次”。
+\end{itemize}
+一共整理出 49 个参数：A 类 4 个、B 类 4 个、C 类 39 个、D 类 2 个；影响为高的 17 个、中 8 个、低 21 个、还没测的 3 个（图~\ref{fig:fig6_scenario_params}a）。值得注意的是，论文没动过、我们补跑后发现影响“高”的有 4 个：规划期 $T$、贴现率 $i_d$、水价 $c_w$ 和首年发电量 $e_0$（它和电价是一回事）；影响“中”的有年度预算和月上限的形状。
+
+\Fig{fig6_scenario_params}{情景参数总览。(a) 各模型参数的证据等级构成及高影响、未测参数个数；(b) 固定生态目标下最优光伏容量与净现值随电价的变化，阴影为代码给出的独立盈亏平衡电价区间；(c) M3 项目 RMST(50) 对单参数变动的响应排序。}
+
+\textbf{\sffamily 2. 参数分布表}\quad “已测范围”括号里是出处：“图 10”“表 3”指论文里的图表，“M2 敏感性”指 \texttt{Results/v7/model2/scenario\_summary.csv}，“本次”是我们补跑的（脚本见附录 B）。M2 的净现值变化都是在同一个生态目标（1,258 ha·yr）下比的（规划期那一行除外）；贴现率不同时净现值的算法本身就不同，那一行只看光伏建不建。
+\par{\scriptsize\renewcommand{\arraystretch}{1.18}
+\begin{xltabular}{\linewidth}{@{}L{0.085\linewidth}L{0.13\linewidth}L{0.10\linewidth}L{0.17\linewidth}cYc@{}}
+\toprule
+\rowcolor{Navy}\leavevmode\color{white}\sffamily 符号 & \leavevmode\color{white}\sffamily 含义 & \leavevmode\color{white}\sffamily 基准 & \leavevmode\color{white}\sffamily 已测范围（出处） & \leavevmode\color{white}\sffamily 证据 & \leavevmode\color{white}\sffamily 对结果的影响 & \leavevmode\color{white}\sffamily 影响 \\ \midrule
+\endfirsthead
+\rowcolor{Navy}\leavevmode\color{white}\sffamily 符号 & \leavevmode\color{white}\sffamily 含义 & \leavevmode\color{white}\sffamily 基准 & \leavevmode\color{white}\sffamily 已测范围（出处） & \leavevmode\color{white}\sffamily 证据 & \leavevmode\color{white}\sffamily 对结果的影响 & \leavevmode\color{white}\sffamily 影响 \\ \midrule
+\endhead
+\bottomrule\endfoot
+\input{audit_src/results/inventory_rows.tex}
+\end{xltabular}}
+
+\textbf{\sffamily 3. 哪些参数最要紧，分界点在哪}
+\begin{itemize}\footnotesize
+\item \textbf{M2（花多少钱、建不建光伏）}：影响最大的是 M1 的 $(r,d)$（$-29\%$ 到 $+86\%$），其次是水价（+32\%）、新种林子的初始覆盖 $V_0$（+29\% / $-19\%$）、造林和运维单价（各约 $\pm$15--18\%）。光伏是“要么不建、要么建满”：我们按 0.025 一档扫了电价，电价不超过 0.25 时一块光伏都不建，0.275 时建 2.3 MW，到 0.30 以上就是 9.5--10 MW，正好对上代码算的盈亏平衡电价 0.253--0.293。因为模型里收入只看“电价 × 发电量”，这个分界点也可以说成“每 kW 第一年收入约 400 元（$\approx0.27\times1{,}500$）”。另外，贴现率到 8\% 或规划期缩到 10 年，光伏也都不建了。
+\item \textbf{M3（多久触发预警）}：最要紧的是单次损失（变化幅度 15.5 年）、风暴频率（12.9 年）和预警阈值（12.7 年），远超其他因素；申请水量 $\pm$20\% 只差 1.5 年，干旱参数和气候趋势都不超过 0.7 年，项目预警面积比例取 30\% 或 70\% 几乎没差别（因为几批林子是一起受灾的）。这和论文“风暴比年度配额更重要”的说法一致。
+\end{itemize}
+
+\textbf{\sffamily 4. 组合情景}\quad 一次只改一个参数，会低估多个参数同时偏离时的影响。下面把同一方向的参数一起推到范围的端点，看看最好和最坏能到什么程度。
+\par\vspace{2pt}{\footnotesize\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}L{0.20\linewidth}YR{0.11\linewidth}R{0.08\linewidth}R{0.08\linewidth}@{}}\toprule
+\rowcolor{SoftGray} M2 组合（固定生态目标） & 包含的参数 & 净现值（M 元） & 光伏（MW） & 面积（ha） \\ \midrule
+基准 & — & 25.35 & 9.5 & 300 \\
+经济参数全取不利端 & $c_b$ +25\%，运维 +50\%，$c_p$ +25\%，$p_e$ 0.15 & 33.91 & 0 & 300 \\
+经济参数全取有利端 & 上述参数取另一端，$p_e$ 0.40 & $-$4.43 & 10 & 350 \\
+水与建植全取不利端 & 供水 $-$20\%，$V_0$ 1\% & 40.61 & 4.8 & 550 \\
+水与建植全取有利端 & 供水 +10\%，$V_0$ 4\% & 19.94 & 10 & 200 \\
+全部取不利端 & 以上全部 & 54.89 & 0 & 600 \\
+全部取有利端 & 以上全部 & $-$8.37 & 10 & 250 \\ \bottomrule
+\end{tabularx}}
+
+\par\vspace{2pt}{\footnotesize\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}L{0.13\linewidth}YR{0.08\linewidth}R{0.09\linewidth}R{0.08\linewidth}R{0.08\linewidth}@{}}\toprule
+\rowcolor{SoftGray} M3 组合（3,000 路径） & 包含的参数 & 项目 RMST & 核心带 RMST & 恢复面积 & 效益比例 \\ \midrule
+温和组合 & 0.10 次/年、均损 15\%、偏湿偏缓气候、申请水量 1.2 & 48.9 年 & 50.0 年 & 9.4 ha & 101.7\% \\
+基准 & — & 7.4 年 & 16.3 年 & 100.5 ha & 65.9\% \\
+严酷组合 & 0.50 次/年、均损 45\%、申请水量 0.8 & 2.7 年 & 3.8 年 & 0.3 ha & 18.7\% \\ \bottomrule
+\end{tabularx}}
+\par\vspace{2pt}{\scriptsize 注：这些是“全往一边偏”的极端组合，用来看边界，不代表真的会这样发生。M3 组合都用 3,000 条路径，所以基准是 7.4 年（6,000 条路径时是 7.13 年）；效益比例的分母是无随机灾害的情景。温和组合的效益比例略超过 100\%，是因为它同时设了更湿润的气候和更多的水。}
+
+\textbf{\sffamily 5. 哪些结论怎么变都成立}
+\par\vspace{2pt}{\footnotesize\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}L{0.30\linewidth}L{0.12\linewidth}Y@{}}\toprule
+\rowcolor{SoftGray} 论文结论 & 判断 & 依据 \\ \midrule
+建植集中在规划期前段 & 成立 & 全部固定目标敏感性中，最后建植年为第 2--4 年；“全部在第 1--2 年完成”只在部分情景成立 \\
+按林龄分阶段增加灌溉 & 成立 & 除“仅恒定配额”对照外，所有情景所选方案均为分阶段方案；限制为恒定配额使成本 +6.65\% \\
+建设 9.5 MW 光伏可降低成本 & 条件成立 & 需电价约 $\ge$0.30、造价 $\le$3,000 元/kW、贴现率 $\le$5\%、规划期 $\ge$15 年；应以阈值形式表述 \\
+5 月是供水瓶颈 & 条件成立 & 月上限同比例缩放时始终为 5 月；按需求比例重排月上限后最紧月份变为 3 月 \\
+生态目标约 60\% 处边际成本开始上升 & 成立 & 边际成本 22.6、22.8、26.3、36.7、57.1 千元/(ha·yr)；对预算口径稳健（图~\ref{fig:fig4_checks}a） \\
+风暴强度比年度配额更重要 & 成立 & 风暴频率与损失的影响跨度 12.9--15.5 年，申请水量 $\pm$20\% 为 1.5 年 \\
+600 mm 核心带抗冲击能力更强 & 方向成立 & 26 个灾害情景中核心带与 300 mm 批次的 RMST 之比为 1.19--3.53（中位 2.27）；“两倍以上”不是在所有情景都成立 \\
+平均 7.1 年触发预警 & 不稳健 & 组合情景为 2.7--48.9 年，只能报告区间 \\
+越线后恢复约 99 ha、保留 65.5\% 效益 & 不稳健 & 严酷组合下为 0.3 ha、18.7\%；不可逆阈值 5\% 时为 49.1 ha、51.6\% \\ \bottomrule
+\end{tabularx}}
+
+\textbf{\sffamily 6. 怎么写进论文}
+\begin{itemize}\footnotesize
+\item \textbf{正文}：放 21 个关键参数的精简表（来源、范围、对主要结果的影响）。我们已经生成了一个英文版，可以直接 \verb|\input| 进论文：\texttt{Reports/audit\_src/paper\_scenario\_table.tex}，只用到论文已经加载的 \texttt{booktabs} 和 \texttt{tabularx}。
+\item \textbf{附录}：放完整的 49 个参数表，再加上第 4、5 小节的组合情景表和稳健性表。
+\item \textbf{摘要和政策信}：把单个数字改成“条件 + 范围”。比如：“PV is selected only when the tariff exceeds about 0.27 CNY/kWh (equivalently, about 400 CNY/kW of first-year revenue); below this the PV-free plan is optimal.”“Across declared storm scenarios the time to first warning ranges from 2.7 to 48.9 years (7.1 years in the baseline).”
+\item \textbf{还没测的}：长期情景下的 $K$、年新植面积上限、光伏容量上限。这三个用现有代码就能跑，不需要新数据。
+\end{itemize}
+
+% ================= 修改计划 =================
+\SectionBar{Navy}{计划}{先改什么、后改什么}
+{\footnotesize\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}L{0.07\linewidth}L{0.09\linewidth}YL{0.1\linewidth}L{0.12\linewidth}L{0.07\linewidth}@{}}\toprule
+\rowcolor{Navy}\leavevmode\color{white}\sffamily 优先级 & \leavevmode\color{white}\sffamily 编号 & \leavevmode\color{white}\sffamily 修改内容 & \leavevmode\color{white}\sffamily 新数据 & \leavevmode\color{white}\sffamily 重跑模型 & \leavevmode\color{white}\sffamily 工作量 \\ \midrule
+P0 & S1 & 补参数分布表（可直接使用 \texttt{paper\_scenario\_table.tex}）、12 个月上限与 18 个方案；摘要改为区间与条件 & 不需要 & 不需要 & 低 \\
+P0 & S2 & 将 $(r,d)$ 不确定性传递到 M2/M3；调整 M1 验证目标（见“M1 逐年预测”专题） & 不需要 & M2、M3 & 中 \\
+P0 & S3 & 增加不可逆损失阈值情景；说明与 $d$ 的可能重叠 & 不需要 & M3 & 低至中 \\
+P1 & S4 & 明确 M1/M3 机制分工；可选情景化风损项 & 标定需要；情景不需要 & 可选 & 中 \\
+P1 & M1--M3 & 闭式解与参数合并；注明非紧约束、预算口径与截断；马尔可夫链移入附录 & 不需要 & 不需要 & 低 \\
+P2 & R1--R3 & 公式改写、符号统一、公式与算法一致、引用与文字修订 & 不需要 & 不需要 & 低 \\ \bottomrule
+\end{tabularx}}
+\Note[AmberBg]{\textbf{\sffamily 现有条件下确实做不到的}（建议在论文里直接说明，不必硬做）：让 M1 的逐年预测显著好过“沿用去年的值”；标定风沙的双向作用或当地灾害损失率；把 $d$ 和灾害损失分开；核实月供水上限和电价的真实值。这些只能用情景来处理。}
+
+% ================= 附录 A =================
+\clearpage
+\SectionBar{Slate}{附录 A}{上一版的意见，哪些对、哪些不对}
+{\scriptsize\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}rL{0.30\linewidth}L{0.12\linewidth}Y@{}}\toprule
+\rowcolor{SoftGray} & 上一版表述 & 复核结论 & 依据与修订 \\ \midrule
+1 & 375.2 为“设计矩阵条件数” & 不准确 & 375.2 为 $\bm Z^\top\bm Z$ 的条件数，$\bm Z$ 为 19.4；共线性判断成立（相关 0.99） \\
+2 & 训练样本 $x$ “全部集中于 0.72--0.88” & 不准确 & 范围 0.619--0.901，5--95\% 分位 0.702--0.878 \\
+3 & 剔除 YT 后 $r$ 增加 75\%，参数“病态” & 数值成立，结论需限定 & $d$ 同时增至 0.168，平衡点 0.804→0.825；$r$、$d$ 单独不稳定，组合相对稳定 \\
+4 & 固定 $K$ 导致系统性负偏 & 归因不准确 & 改变 $K$ 系数后 RMSE 不变；负偏来自测试期上升趋势与均值回复 \\
+5 & 方向准确率 42.9\% “不如抛硬币” & 表述不严谨 & 9/21 与 50\% 无显著差异（$p=0.33$） \\
+6 & 零新数据改进后 RMSE 0.0549、方向 61.9\%，“可救回” & 不成立 & 原 $\lambda=0.5$ 系在测试集上比较后选定；按训练集交叉验证重做为 0.0547、13/21，与持续性差异不显著；改善主要来自向持续性收缩 \\
+7 & 联合 CON1--3 使条件数 375→32.6 & 数值成立，不宜作证据 & 像元选择偏差；$K_{\mathrm{cohort}}$ 循环估计 \\
+8 & $C$、$p$ “完全无效” & 需限定 & 对平衡覆盖无影响（论文已说明）；对 M2 成本 $-$0.8\% 至 +1.7\% \\
+9 & 日水桶输入为月气候态均摊 & 成立 & 代码第 4--5、55--72 行 \\
+10 & 稳态退化为 $\overline W\approx S/D$ & 成立，可加强 & 平衡覆盖存在闭式解，与数值解一致 \\
+11 & 系数 2 使需水在 33.3\% 封顶，缺依据 & 部分成立 & 系数无出处；但截断从未触发；实际问题是 $c$ 与 $V_{\mathrm{full}}$ 不可分辨 \\
+12 & 风沙耦合“名存实亡” & 表述不严谨 & 删除风损项有检验依据；准确说法为 M1 只有单向通道 \\
+13 & Penman--Monteith 公式“无用” & 不准确 & 用于计算风速缩放比值；建议移入附录 \\
+14 & 毛预算口径“人为制造 60\% 拐点” & 不成立 & 允许收入回流后 60\%/80\% 目标成本基本不变；口径不一致仍存在，但影响小 \\
+15 & 80\% 目标下光伏因占用 8,000 万毛预算被挤出 & 不准确 & 80\% 时毛支出 70.6 M $<$ 80 M；起作用的是 5 月月上限与新增面积上限 \\
+16 & 15 年截断“加剧扭曲” & 方向不明确 & 无残值使光伏被低估；第 5 年起独立净现值为负，解释了光伏仅在第 1--4 年建设 \\
+17 & 5 月瓶颈由月上限设定造成，换配水后“会移到 6--7 月” & 前半成立，后半为推测 & 4、5 月需求/上限比为 10.1、10.8；删除推测部分 \\
+18 & 电价降半时光伏归零；高电价成本 $-$44\% & 成立 & — \\
+19 & 清洗水占 0.018\%，属“特权” & 数值成立，措辞修正 & 改述为“量级可忽略的规则” \\
+20 & 劳力、土地为“死约束”，属空加复杂度 & 数值成立，评价修正 & 题目要求考虑劳动力，保留合理；注明为非紧约束即可 \\
+21 & MILP “徒增形式” & 部分成立 & 整数性影响 0.22\%；方案库限制影响更大且论文已承认 \\
+22 & 无灭绝阈值“严重高估” 99 ha & 结构判断成立，程度不成立为一般结论 & 阈值 $\le$2\% 时影响小，$\ge$3\% 时明显 \\
+23 & $d$ 与灾害“重复扣减” & 需限定 & 改为“可能重叠，无法用现有数据量化” \\
+24 & RMST 2.8--41.8 年，单报 7.1 年不稳健 & 成立 & 论文结果节已报告该范围，问题在摘要 \\
+25 & 马尔可夫链“误差 $<$0.2 pp” & 不准确 & 与 MC 最大差 1.05 pp；0.20 pp 是冲击节点加密引起的变化 \\
+26 & 马尔可夫链属“炫技” & 措辞不当 & 定位为数值核验 \\
+27 & 符号冲突 6 组，含 $Q$ 为转移矩阵、$j$ 为决策列、$p_{50}$ & 部分不准确 & 后三项只出现在代码或图中；另漏列 $N$、$\gamma$、$T$、$V_0$、$\alpha_P/\alpha_p$ \\
+28 & Eq.(3)--(4) 与算法、代码顺序不一致 & 成立 & — \\
+29 & FAO-56 “过度引证” & 成立，措辞修正 & 改述为“引用位置易误读数值来源” \\
+30 & 政策信把单点值当作确定事实 & 部分成立 & 政策信整体已有条件表述，个别数值缺前提 \\
+31 & 各项修改“约 1 天内完成” & 删除 & 无依据的工作量估计，改为工作量等级 \\ \bottomrule
+\end{tabularx}}
+
+\SectionBar{Slate}{附录 B}{怎么复现这些结果}
+\begin{itemize}\footnotesize
+\item 复核脚本与中间结果：\texttt{Reports/audit\_src/}。\texttt{v1\_m1\_basic.py}（M1 数值与闭式解）、\texttt{v2\_m1\_fix.py}（回算实验与整群自助）、\texttt{v3\_m2.py}（约束与预算口径）、\texttt{v4\_m3\_mortality.py}（不可逆阈值）、\texttt{v5\_m2\_rd.py}（$(r,d)$ 传递到 M2）、\texttt{v6\_scenarios.py}（电价扫描与 M2 组合情景）、\texttt{v7\_m3\_scenarios.py}（M3 排序与组合情景）、\texttt{v8\_inventory.py}（参数分布表与论文用英文表，唯一数据源 \texttt{results/parameter\_inventory.csv}）、\texttt{v9\_untested.py}（论文未测参数的补算），输出位于 \texttt{results/}；图由 \texttt{make\_charts\_v2.py} 生成；批注副本由 \texttt{annotate\_paper.swift}（macOS PDFKit）生成。
+\item 运行环境：仓库 \texttt{.venv}（Python 3.9、NumPy 2.0、SciPy 1.13）；在仓库根目录运行。M2 求解使用论文相同的 HiGHS 设置（MIP 容差 0.2\%），因此个别光伏容量可能在容差内与保存结果相差约 0.1 MW。
+\end{itemize}
+\end{document}

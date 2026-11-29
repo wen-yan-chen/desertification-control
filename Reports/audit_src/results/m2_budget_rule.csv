@@ -1,0 +1,10 @@
+rule,Hmax,target,feasible,NPC_M,PV_kW,area
+gross (paper),2097.0,60% of paper Hmax,True,25.35,9500.0,300.0
+gross (paper),2097.0,80% of paper Hmax,True,40.52,5200.0,500.0
+gross (paper),2097.0,100% of paper Hmax,True,64.42,0.0,900.0
+net total budget,2139.6,60% of paper Hmax,True,25.35,9500.0,300.0
+net total budget,2139.6,80% of paper Hmax,True,40.52,5200.0,500.0
+net total budget,2139.6,100% of paper Hmax,True,64.06,1500.0,900.0
+net total+annual,2160.6,60% of paper Hmax,True,25.17,10000.0,300.0
+net total+annual,2160.6,80% of paper Hmax,True,40.36,6100.0,500.0
+net total+annual,2160.6,100% of paper Hmax,True,64.03,1700.0,900.0
