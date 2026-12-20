@@ -1,0 +1,79 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=2.25cm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,enumitem,fancyhdr,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{173457}\definecolor{sea}{HTML}{086661}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}重庆大学数学建模校赛 \quad B 题 \quad 治沙是一项精细活}
+\fancyhead[R]{\small\color{sea}组内研讨稿 \quad 2026.12.20}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=1.8em,nosep}
+\renewcommand{\arraystretch}{1.32}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\titlepageB}[2]{{\large\bfseries\color{sea}#1}\par{\LARGE\bfseries\color{ink}#2\par}\vspace{4pt}}
+\newcommand{\hd}[1]{\par\vspace{4pt}{\large\bfseries\color{ink}#1}\par\nopagebreak}
+\newcommand{\key}[1]{\par{\bfseries\color{sea}#1}\par}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\raggedright\textbf{核对依据}\quad #1\par}}
+\newcommand{\tb}{\small\setlength{\tabcolsep}{4pt}}
+\begin{document}
+
+
+\titlepageB{阶段四 \quad 先看受损，再看恢复}{同一场风沙过后，哪套方案更能守住林带？}
+\key{这里只演示如何评价。旧版对乙做过长期模拟，甲、丙、丁还没有同口径的新结果。}
+\hd{1. 每套方案从自己的交工状态出发}
+继承每批面积 $A_k$、林龄、覆盖度、根层储水和灌溉计划。$k$ 表示林地批次，$t$ 为交工后年份，$H$ 为观察年数。每种方案都做一条无突发灾害的对照线 $V^0_{kt}$，气候趋势、供水设施和起点保持相同。再用同一组外部天气和灾害抽样比较不同方案。
+  
+旱年把降雨、蒸散和渠道能力换成旱年月表。按真正送到的水运行 M1，得到风沙发生前的覆盖度 $\widetilde V_{kt}$。若一年内各次风损按剩余覆盖连乘，且中间不恢复，损失比例 $u_j$ 可以合成一个年度损失率 $z_t=1-\prod_j(1-u_j)$。若灾后立即补植，则保留事件时点。
+\[
+ v_{kt}=(1-z_t)\widetilde V_{kt},\qquad
+ V_{kt}=\begin{cases}0,&v_{kt}<v_d,\\v_{kt},&v_{kt}\ge v_d.\end{cases}
+\]
+$v_d$ 是假设的不可逆死亡线，低于此线且无人补植时保持为零。另设较高的管理预警线 $v_w$。不能把一次报警直接认定为死亡。
+\hd{2. 四个问题，分别取数}
+\par{\tb\begin{tabularx}{\linewidth}{@{}p{2.1cm}Y@{}}\toprule
+问题 & 具体判断\\\midrule
+抗性 & 同等冲击下，看受灾当年相对无灾对照少了多少冠盖。按面积加权的即时缺口越小，抵抗能力越强。\\
+韧性 & 对曾跌破预警线的批次，记录首次重新达到预警线所需年数，期末还未恢复的单列。另报已恢复和永久损失面积。\\
+预警 & 低于预警线的面积首次达到规定比例时记下年份。报告到指定年份的预警概率，未报警的路径不能当作最后一年报警。\\
+长期效益 & 累计各年真实冠盖面积，同时除以无灾对照的累计值。分母为零时只报绝对量，防止低产方案靠低损失比例胜出。\\\bottomrule
+\end{tabularx}\par}
+\hd{3. 用二次型汇总损失，保留时间记录}
+令缺口 $e_{kt}=[V^0_{kt}-V_{kt}]_+$、权重 $w_k=A_k/\sum_jA_j$。$\mu,\sigma$ 是所有地块和年份按 $w_k/H$ 加权的缺口均值和标准差。一条路径的损失为
+\[
+ J=\frac1H\sum_{t,k}w_ke_{kt}^2=\mu^2+\sigma^2
+ =\begin{bmatrix}\mu&\sigma\end{bmatrix}
+ \begin{bmatrix}1&0\\0&1\end{bmatrix}
+ \begin{bmatrix}\mu\\\sigma\end{bmatrix}.
+\]
+对多条路径求平均。早一年损伤和晚一年损伤可以同分，故 $J$ 不能代替预警和恢复时间。$\sigma$ 表示一条路径内部的差异，不是跨路径的不确定性。
+\src{对应 v8.1 第 9--11 节。若筛选后的建设计划改变，必须重建该计划的交工状态与对照线。}
+\clearpage
+\titlepageB{阶段四 \quad 样例复盘与小组确认}{哪些话现在能写，哪些要等复核？}
+\hd{4. 用旧版乙方案解释预警和恢复的区别}
+此前用 6,000 条路径，对 300 公顷基准方案做了 50 年模拟。预警条件为至少一半林地同时低于 $0.30K$。下面只改变不可逆死亡线，不补种，仍按原来的供水分配规则计算。表中死亡线是绝对覆盖度，分母一直使用同一无随机灾害对照。
+\par{\tb\begin{tabularx}{\linewidth}{@{}Yrrr@{}}\toprule
+不可逆死亡线 & 首次预警受限均值 & 期末已恢复面积 & 保留的累计冠盖效益\\\midrule
+不另设死亡线 & 7.13 年 & 99.2 公顷 & 65.5\%\\
+覆盖低于 2\% & 7.13 年 & 96.7 公顷 & 64.9\%\\
+覆盖低于 3\% & 7.13 年 & 88.1 公顷 & 62.9\%\\
+覆盖低于 5\% & 7.13 年 & 49.1 公顷 & 51.6\%\\\bottomrule
+\end{tabularx}\par}
+受限均值是把首次预警时间截到 50 年再取平均。期末已恢复指曾经跌破预警线、到期末已回到线上或以上的面积。这里各组第一次报警的时间相同，但最后能恢复的面积差了一倍左右。因此\textbf{只用预警时间判断韧性，会漏掉灾后死亡带来的差别}。这组表没有记录每次冲击后的即时损失，不能据此给四套方案的抗性排名。
+\hd{5. 最终简报按这个顺序写}
+\begin{enumerate}
+\item \textbf{能否实施。} 说清在哪个区段、按什么供水和拨款条件做得到，把测得的数据与情景假设分开。
+\item \textbf{如何施工。} 给每年的面积、灌溉量、投资占比和工日。说明供水或现金流不够时优先暂停哪一步。
+\item \textbf{财政与收益。} 同时报毛支出、净现成本、预计冠盖面积和不能用覆盖度替代的生态作用。
+\item \textbf{应急与恢复。} 写清预警后查什么、什么情况要补植，以及灾后养护钱从哪里出。没有重算的情景不能直接承诺恢复年限。
+\end{enumerate}
+\hd{6. 组内复核顺序}
+\textbf{本轮先审阶段二。} 在复核表逐行填“同意、调整、补证后再定”，特别是 04、05、07、11、12。先确定供水、根层水、风沙与雨养成活的处理办法，再留一份写明适用范围的 M1 版本。
+  
+\textbf{随后审优化。} 定最低冠盖承诺和必须保护的地段，补足单项最优方案。审核偏好权重、资源上限和不可接受的损失，再重算综合方案。每一份候选都要附逐年现金与供水核算。
+  
+\textbf{最后审抗性和韧性。} 只用已通过检查的方案重新开展成对模拟。若即时抗性和恢复速度的排名不同，把差异交给管理者，不强行合成一个名次。
+\src{Reports/audit\_src/results/m3\_mortality.csv 和 Results/v7/model3/summary.csv。死亡线是压力测试值。本文没有将其认定为树木生理死亡阈值。}
+
+\end{document}

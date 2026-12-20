@@ -1,0 +1,24 @@
+% Compact replacement for the two clocks and bucket. Illustration is schematic.
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{newtxtext,newtxmath}
+\usetikzlibrary{arrows.meta}
+\input{paper_palette}
+\begin{document}
+\begin{tikzpicture}[font=\small,text=pInk,
+  flow/.style={draw=#1,line width=.9pt,-{Stealth[length=5pt]},rounded corners=3pt},
+  heading/.style={font=\small\bfseries,anchor=west,inner sep=0pt,text=#1}]
+\node[inner sep=0pt] at (2.12,2.14) {\includegraphics[width=4.2cm]{root_zone.png}};
+\draw[pVeg,thick] (3.10,3.23) -- (4.52,3.23);
+\draw[pWater,thick] (2.82,1.02) -- (4.52,1.02);
+\node[heading=pVeg] at (4.70,3.43) {Annual cover $V_t$};
+\node[anchor=west,inner sep=0pt] at (4.70,2.95) {More cover raises water demand.};
+\node[heading=pWater] at (4.70,1.24) {Daily root-zone water $M_j$};
+\node[anchor=west,inner sep=0pt] at (4.70,.76) {Rain and irrigation refill the store.};
+\node[anchor=west,inner sep=0pt] at (4.70,.30) {Below 37.5\,mm, uptake is limited.};
+\draw[flow=pVeg] (6.1,2.62) -- (6.1,1.63) node[midway,right=3pt,text=pVeg,font=\footnotesize] {Daily demand $D_j$};
+\draw[flow=pWater] (9.64,1.02) -- (11,1.02) -- (11,3.23) -- (9.64,3.23);
+\node[heading=pWater] at (11.33,2.58) {Annual demand met $\overline W_t$};
+\node[anchor=west,inner sep=0pt] at (11.33,2.08) {The share met by root uptake};
+\node[anchor=west,inner sep=0pt] at (11.33,1.63) {scales this year's growth.};
+\end{tikzpicture}
+\end{document}

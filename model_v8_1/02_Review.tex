@@ -1,0 +1,67 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=2.25cm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,enumitem,fancyhdr,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{173457}\definecolor{sea}{HTML}{086661}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}重庆大学数学建模校赛 \quad B 题 \quad 治沙是一项精细活}
+\fancyhead[R]{\small\color{sea}组内研讨稿 \quad 2026.12.20}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=1.8em,nosep}
+\renewcommand{\arraystretch}{1.32}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\titlepageB}[2]{{\large\bfseries\color{sea}#1}\par{\LARGE\bfseries\color{ink}#2\par}\vspace{4pt}}
+\newcommand{\hd}[1]{\par\vspace{4pt}{\large\bfseries\color{ink}#1}\par\nopagebreak}
+\newcommand{\key}[1]{\par{\bfseries\color{sea}#1}\par}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\raggedright\textbf{核对依据}\quad #1\par}}
+\newcommand{\tb}{\small\setlength{\tabcolsep}{4pt}}
+\begin{document}
+
+
+\titlepageB{阶段二 \quad 3.4 按方程寻找数据}{哪些数据进入方程，哪些留给人工复核？}
+先查单位、地点、年份和采样频率。项目的气象面板覆盖 2015--2025 年，9 个站点各 132 个月。植被按 6--9 月取样，396 个生长季站月中有 395 个通过原质量检查。非生长季留空属于采样设计。以下为建议，所有原始记录保留。
+\hd{1. 数据取舍清单}
+\par{\tb\renewcommand{\arraystretch}{1.45}\begin{tabularx}{\linewidth}{@{}p{0.7cm}p{3.0cm}p{2.5cm}Y@{}}\toprule
+编号 & 数据或机制 & 建议用途 & 判断依据和放弃它会失去什么\\\midrule
+01 & 植被指数、质量标记、初始覆盖 & 保留并分组 & 年增长的直接依据。缺测不能当裸地。成熟林、幼林分开，否则会把成林规律直接套到幼苗。\\
+02 & 绿洲、走廊和沙漠内部站点 & 分开使用 & 7 个绿洲站用于拟合。走廊和沙漠内部站用于检查外推，灌溉条件差异大，不直接混合拟合。\\
+03 & 雨量、温度、蒸散、风速 & 保留 & 按月统一单位。风已计入蒸散，不能再给同一耗水过程加一次风速修正。\\
+04 & 渠首取水、到田水、月供水上限 & 必须补证 & 灌溉计划是申请量，实际到水决定生长。年总量不能代替月供水上限。缺记录时只能做供水情景。\\
+05 & 根层可用水、土层厚度、土壤容量 & 保留并补测 & 直接影响旱季缓冲。即使长期覆盖变化很小，交工时的剩水也可能不同。\\
+06 & 再分析土壤湿度、土壤网格资料 & 辅助对照 & 可看干湿趋势。层深、单位和田间条件不同，未换算前不能直接当作根层有效水的毫米数。\\
+07 & 风速与日常直接风损项 & 保留风速，暂缓系数 & 风沙属于题目核心。旧检验中直接风损系数不稳，暂不硬拟合；保留暴露指标和灾损情景。\\
+08 & 沙埋厚度、风蚀、灾后成活与补植 & 保留，转任务三 & 年均风速不足以推断死亡。若缺事件前后观测，按情景测试，不宣称当地发生概率。\\
+09 & 盐分、地下水与根区补给 & 条件保留 & 目前缺少连续配对记录。遇浅地下水或盐害地段须单列，忽略时可能高估或低估补水效果。\\
+10 & 造价、工日、光伏并网和发电量 & 转任务二 & 不决定生长参数，却直接改变工程可行性。劳力暂有富余也保留，因为题目明确要求。\\
+11 & 每日降雨与供水时点 & 等待复核 & 现有月均分日序列无法验证真实暴雨或停水。优先查缺水月的记录，再决定是否降到月尺度。\\
+12 & 全期零灌溉的建植方案 & 对照保留 & 可做无补水对照。若无雨养成活依据，不能仅凭初始覆盖就把它列入可施工方案。\\\bottomrule
+\end{tabularx}\par}
+\src{核对目录 Data/v7/m1\_audited 下的 README、panel\_m1.csv、audit\_by\_site.csv 与 section\_definition.json。编号对应随附的人工复核表。没有永久删除字段。}
+\clearpage
+\titlepageB{阶段二 \quad 验证与人工确认}{覆盖度差不多，为什么还不能定下月模型？}
+\hd{2. 用三种证据分别回答三个问题}
+\textbf{预测能不能超过简单办法？} 旧版用 7 个绿洲站、49 对相邻年份拟合，目标年截至 2022 年。用 2023--2025 年的 21 对数据复算，$V/K$ 的均方根误差为 0.0635，直接沿用上一年为 0.0536。于田和民丰单站表现较好，但各只有 3 个测试点。标定时假设供水充分，所以这组结果只检验增长部分，不能证明储水方程正确。
+
+\textbf{风沙项有没有单独证据？} 原年度风指标带遮蔽项时，留出误差为 0.0657，不加该项为 0.0635，系数重抽样区间跨过零。这支持暂缓该项，不支持断言风沙没有影响。
+
+\textbf{简化是否改变传到下一问的状态？} 本次用同一套于田至民丰月气候、同一初值和原 18 种灌溉计划，逐个运行 15 年。共比较 270 个“计划与年份”组合，包含零灌溉对照。v7 的日步长用月数据均分，不能充当实测真值。
+\par{\tb\begin{tabularx}{\linewidth}{@{}Yrr@{}}\toprule
+相邻试验每次只改一项 & 年末覆盖平均绝对差 & 年末储水平均绝对差\\\midrule
+A 原日模型到 B，取消低水分胁迫折减 & 0.081 个百分点 & 12.09 mm\\
+B 到 C，改为每月一步，仍先扣溢流 & 0.311 个百分点 & 6.11 mm\\
+C 到 D，改为先耗水再扣溢流 & 0.312 个百分点 & 6.17 mm\\\midrule
+A 与 D 直接比较，D 即 v8.1 月模型 & 0.083 个百分点 & 12.13 mm\\\bottomrule
+\end{tabularx}\par}
+各步差异会抵消，不能相加。连续按 300 毫米/年浇水，第 15 年覆盖度分别为 17.16\% 和 17.17\%，年末储水却分别为 14.21 和 0.25 毫米。整个对照中储水最大差为 40.24 毫米，出现在前三年给 100 毫米、之后给 300 毫米的第 5 年。
+\hd{3. 请小组先裁定，再锁定 M1}
+\begin{enumerate}
+\item \textbf{保留哪种水账？} 建议以保留土壤胁迫的 A 作暂用参照，D 只做简化对照。优先取得根区储水、到田水和连续停水记录。若缺实测，至少并列两种水账下的可行方案，报告分歧。
+\item \textbf{风沙证据到哪一步？} 确认是否接受相对暴露和灾损情景。若要求定量拦沙量，须补地表输沙、风蚀或沙埋资料。
+\item \textbf{什么差异足以改变决策？} 先约定可接受的储水误差和覆盖误差。凡改变供水可行性、施工批次或灾后预警的差异都单列，不能只看平均误差。
+\end{enumerate}
+\key{当前判断：守恒检查通过，完整耦合模型尚未得到现场验证。}
+\src{Results/v7/model1 下的 prediction\_pairs.csv、holdout\_by\_site.csv、wind\_term\_test.csv。本次复算见 M1\_check.csv 和 M1\_variants.csv。A、B、C、D 是算法对照。}
+
+\end{document}

@@ -1,0 +1,43 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=2.25cm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,enumitem,fancyhdr,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{173457}\definecolor{sea}{HTML}{086661}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}重庆大学数学建模校赛 \quad B 题 \quad 治沙是一项精细活}
+\fancyhead[R]{\small\color{sea}组内研讨稿 \quad 2026.12.20}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=1.8em,nosep}
+\renewcommand{\arraystretch}{1.32}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\titlepageB}[2]{{\large\bfseries\color{sea}#1}\par{\LARGE\bfseries\color{ink}#2\par}\vspace{4pt}}
+\newcommand{\hd}[1]{\par\vspace{4pt}{\large\bfseries\color{ink}#1}\par\nopagebreak}
+\newcommand{\key}[1]{\par{\bfseries\color{sea}#1}\par}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\raggedright\textbf{核对依据}\quad #1\par}}
+\newcommand{\tb}{\small\setlength{\tabcolsep}{4pt}}
+\begin{document}
+
+\titlepageB{总纲 \quad 从这次 B 题总结一套建模方法}{先证明模型能回答什么，再决定钱往哪里投}
+种完一片林子，到了夏天却送不进水，年预算还有结余也没用。反过来，知道一棵树怎样生长，也不能直接回答下一年应该种多少。我们把题目的主线定为\textbf{在水、钱和人手有限的条件下，怎样安排建设和长期养护}。第一问负责给出可信的投入与效果关系，第二问据此决策，第三问检查方案受灾后还能不能守住目标。
+\hd{一、这次要改的五件事}
+\par{\tb\begin{tabularx}{\linewidth}{@{}p{3.5cm}YY@{}}\toprule
+原来容易出现的问题 & 本次的做法 & 阶段结束时交什么\\\midrule
+先找一大堆数据，再拼公式 & 先画出变量间的因果关系，再按公式列数据需求。 & 耦合方程、参数表、所需字段和可检验的预测。\\
+覆盖度吻合就认为全模型正确 & 分开验证植被、储水和风沙。每项数据都要说明去向。 & 验证记录、取舍理由和人工复核表。\\
+写出一个总目标就求最优 & 先算各项投入多一单位有什么收益，哪些资源会被挤占。 & 单项投入收益、约束和边际成本说明。\\
+换几个单价就当作换决策偏好 & 把外部条件和管理偏好分开。先选方案，再把同一方案放到不同条件下复算。 & 分情景决策表、逐年安排和综合选择理由。\\
+用单个风险分数代替灾后过程 & 单独量第一次损伤、恢复速度和累计缺口。 & 抗性、韧性、长期效益和一页简报。\\\bottomrule
+\end{tabularx}\par}
+\hd{二、把前面几轮简化接起来}
+\textbf{M1 保留两个状态。} 覆盖度和根层储水缺一不可。年平衡公式用来估算需要多少水，逐月或月内计算用来检查关键时段能否供上。删掉一个储水过程之前，要检查它给下一问留下什么误差。
+  
+\textbf{M2 把篇幅留给决策。} 净成本用六个经济输入解释。供水、预算、光伏回款用三个比值定位问题。完整的施工定额和收支表留给核算。先筛掉无法执行的方案，再讨论偏好。
+  
+\textbf{M3 保留随机过程，简化评分。} 保留旱年缺水、风沙损伤和不可逆死亡。用二次型汇总损失，另记录预警及恢复年份。暂不把二维马尔可夫链放回主线。
+\hd{三、当前进度与阅读顺序}
+\key{先审阶段一、二。阶段三、四是用旧结果演示下一步怎么做。}
+这次新增了水量模型对照和候选方案评分。现场根层含水、输沙和灾后存活资料仍不足。请先在复核表中决定保留哪些机制和数据，确认后再用同一版 M1 重算建设方案。后文没有把演示权重当作团队意见，也没有把旧方案当作新模型的最优解。
+\src{2026 CQU MCM Problem B，任务一至四；项目 v7 代码与结果、v8.1 建模说明。全文的金额为人民币，标注“示例”的数值只在给定条件下成立。}
+\end{document}

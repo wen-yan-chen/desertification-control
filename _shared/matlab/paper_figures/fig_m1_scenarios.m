@@ -19,7 +19,7 @@ for k = 1:3
     ax = nexttile(tl); style_axes(ax, S, 'y');
     for j = 1:numel(scen)
         d = a(a.scenario == scen(j), :);
-        h(j) = plot(ax, d.calendar_year, d.(cols{k}), '-', 'Color', c.ramp(j, :), 'LineWidth', 1.3);
+        h(j) = trajectory(ax, d.calendar_year, d.(cols{k}), c.ramp(j, :));
     end
     % identical to 600 mm/yr through 2035, so drawn from where it departs
     d = a(a.scenario == "stop_after_10" & a.calendar_year >= 2035, :);

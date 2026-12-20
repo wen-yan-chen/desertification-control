@@ -1,0 +1,80 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=2.25cm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,enumitem,fancyhdr,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{173457}\definecolor{sea}{HTML}{086661}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}重庆大学数学建模校赛 \quad B 题 \quad 治沙是一项精细活}
+\fancyhead[R]{\small\color{sea}组内研讨稿 \quad 2026.12.20}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=1.8em,nosep}
+\renewcommand{\arraystretch}{1.32}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\titlepageB}[2]{{\large\bfseries\color{sea}#1}\par{\LARGE\bfseries\color{ink}#2\par}\vspace{4pt}}
+\newcommand{\hd}[1]{\par\vspace{4pt}{\large\bfseries\color{ink}#1}\par\nopagebreak}
+\newcommand{\key}[1]{\par{\bfseries\color{sea}#1}\par}
+\newcommand{\src}[1]{\par\vfill{\footnotesize\raggedright\textbf{核对依据}\quad #1\par}}
+\newcommand{\tb}{\small\setlength{\tabcolsep}{4pt}}
+\begin{document}
+
+
+\titlepageB{阶段一 \quad 3.3 建立耦合模型}{给一公顷林地一张浇水表，它会长成什么样？}
+先把研究对象限定在于田至民丰的代表性区段。工程资料里用四个点连成约 128 公里的折线，宽度暂设 1 公里。这条线只用于选取附近的气象和植被资料。实际能种多少地，要另查土地边界。
+\hd{1. 先说清楚哪两件事互相影响}
+树冠越密，通常需要的水越多。土中可用水越少，树长得越慢。下一年树冠大小又会改变需水量。这条反馈要求同时记录覆盖度和根层储水。若只知道年降雨量，就看不出春季缺水时土里还剩多少水。
+\par{\tb\begin{tabularx}{\linewidth}{@{}p{3.0cm}Yp{4.4cm}@{}}\toprule
+符号 & 含义与单位 & 怎么确定\\\midrule
+$V_t,M_m$ & 年初树冠覆盖比例、月初根层可用水（毫米） & 初值来自观测，以后逐步更新。\\
+$P_m,I_m,E_m$ & 月降雨、月灌溉、月有效蒸散需求（毫米） & 气象记录和候选灌溉表。\\
+$\alpha,\eta,C$ & 有效降雨比例、灌溉利用率、根层蓄水上限（毫米） & 前两项在 $[0,1]$ 内，$C>0$。需现场核实。\\
+$b,D_m,T_m$ & 需水系数、月需水量与实际耗水量（毫米） & $b$ 由耗水资料估计，后两项逐月算。\\
+$r,d,K$ & 年生长系数、年自然损失比例、生长空间上限 & $0<r\le1$，$0\le d<1$，$0<K\le1$。\\
+$W_t,Z_t$ & 年需水满足率、相对起沙强度 & 前者由水账算，后者来自风速记录。\\\bottomrule
+\end{tabularx}\par}
+\hd{2. 逐月记水账，年末更新覆盖度}
+下式是 v8.1 的月尺度候选式。$X_m$ 是加进雨水和灌溉后的总水量，$L_m$ 是当月实际用水后留不下的水。$[x]_+$ 表示只保留正值。$m$ 为月份，$t$ 为年份。
+\[
+\begin{aligned}
+ X_m&=M_m+\alpha P_m+\eta I_m,&D_m&=bE_mV_t,\\
+ T_m&=\min(X_m,D_m),&L_m&=[X_m-T_m-C]_+,\\
+ M_{m+1}&=X_m-T_m-L_m,&W_t&=\sum_mT_m\big/\sum_mD_m .
+\end{aligned}
+\]
+全年需水为零时令增长项为零。年末剩水带到下一年。覆盖用小数代入，$0.20$ 代表树冠覆盖了地面的五分之一。
+\[
+ \boxed{V_{t+1}=V_t+rV_t(1-V_t/K)W_t-dV_t.}
+\]
+\key{先写出能被数据推翻的判断。}在同样的天气和来水下，较密的林地应消耗更多水；在同样的覆盖度下，减少有效来水应使土壤变干或生长受限。分别找储水和植被记录检验，不能只检查总覆盖度。
+\src{对应 v8.1 第 3 节。旧代码中的覆盖度用百分数，进入本说明的方程前，覆盖度和上限都要除以 100。}
+\clearpage
+\titlepageB{阶段一 \quad 耦合模型的边界与简化}{什么时候可以用一条公式，什么时候必须逐月算？}
+\hd{1. 先分清生长速度和最终能长多密}
+水给足时，$\Delta V=(r-d)V-(r/K)V^2$。仅凭连续年份的覆盖数据，方程给出的是 $r-d$ 和 $r/K$ 两个组合，不能同时唯一确定三个未知量。先用训练期成林资料设定 $K$，再将 $r,d$ 一起拟合。修改 $K$ 后重新拟合与固定 $r,d$ 改变未来生长环境，是两种不同的试验。
+  
+\textbf{需水参数也可以合并。} 在旧模型尚未到达耗水上限时，$b=2c/V_{\rm full}$。其中 $c$ 是蒸腾系数，$V_{\rm full}$ 是参考覆盖比例。超过 $V_{\rm full}/2$ 后应恢复耗水上限，不能继续按比例增加。
+\hd{2. 成林至少要浇多少水}
+记 $P,I$ 为年降雨和年灌溉量，$U=\alpha P+\eta I$ 为有效入水，$a=b\sum_m E_m$ 为年需水斜率。假设气候重复，年初年末储水相同，缺水时没有渗漏。各月相加得到 $W=U/(aV)$。把它代入年增长式，令年变化为零，得
+\[
+0=\frac{rU}{a}(1-V/K)-dV,\qquad
+V^*=\frac{KU}{U+U_0},\quad U_0=\frac{adK}{r}.
+\]
+对 $0<d<r$，充分供水下的平衡值是 $V_e=K(1-d/r)$，分界点为 $U_c=aV_e$。下表只用于正初始覆盖、线性需水范围内的初筛。
+\par{\tb\begin{tabularx}{\linewidth}{@{}p{4.5cm}Y@{}}\toprule
+条件 & 判断与下一步\\\midrule
+$r\le d$，且 $d>0$ & 水再多也不能维持正平衡，先查成活率、树种和直接损伤。\\
+$0<d<r$，$U<U_c$ & 处于缺水段。每单位水的新增覆盖为 $KU_0/(U+U_0)^2$，随供水增加而下降。\\
+$U\ge U_c$，各月及时供水 & 覆盖度停在 $V_e$。要继续增加覆盖，先比较扩种和改善生长条件。\\
+年水量够，关键月供不上 & 年公式不再足够，要看根层能否把提前送来的水留到缺水月。\\\bottomrule
+\end{tabularx}\par}
+给定目标 $0<v\le V_e$ 和 $\eta>0$，最低年灌溉深度为
+\[
+ I_{\min}=\left[\frac{U_0v/(K-v)-\alpha P}{\eta}\right]_+ .
+\]
+在上述年近似下，干、湿两段平衡附近的偏差分别乘 $1-d-rU/(aK)$ 和 $1-r+d$，绝对值均小于一。小扰动会衰减，这个结论不能外推到不可逆死亡。
+\hd{3. 风沙作用怎样交代}
+日常风速通过蒸散改变需水。用 $Z_t(1-V_t)$ 记录裸露地面受风程度。植被减少暴露，强风蚀与沙埋则通过任务三的直接损失反馈到植被。没有输沙观测时，只能检验这种假设的影响，不能给出实际拦沙吨数。旧版用 $1-V_t/K$，两版指数不可直接混用。
+\src{本阶段交付每种灌溉计划的逐龄覆盖、月取水量和年末储水。平衡公式仅作筛选，不能用成林覆盖度给新苗记收益。}
+
+\end{document}

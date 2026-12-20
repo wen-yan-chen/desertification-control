@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>B题 · 数据取舍复核</title>
+<style>body{max-width:920px;margin:auto;padding:26px 5%;font:16px/1.6 system-ui;color:#173457}header{position:sticky;top:0;padding:12px 0;background:white;border-bottom:2px solid #086661;display:flex;align-items:center;gap:15px;flex-wrap:wrap}select,button,textarea,input{font:inherit;border:1px solid #9aabbc;border-radius:5px;padding:7px;max-width:96%}button{background:#086661;color:white;cursor:pointer}textarea{display:block;width:96%;margin:10px 0}section{padding:12px 0;border-bottom:1px solid #aac1c7}b,strong{color:#086661}h2{font-size:19px}label{display:block;margin:8px 0}@media print{header{position:static}button{display:none}section{break-inside:avoid}}</style>
+<h1>B 题 · M1 数据与机制复核</h1><p>阶段二 / 请先复核 04、05、07、11、12。表中均为待审建议。勾选同意只表示认可该项处理方法，不代表已经取得数据。请在浏览器中打开，关闭前导出，内容只留在当前页面。</p>
+<label>复核人 <input id="person" placeholder="姓名或组内代号"></label>
+<header><strong id="count"></strong><button onclick="save()">导出复核意见（文本）</button><button onclick="window.print()">打印</button></header><main></main>
+<script>
+const rows=[["01", "植被指数、质量标记、初始覆盖", "保留并分组", "年增长的直接依据。缺测不能当裸地。成熟林、幼林分开，否则会把成林规律直接套到幼苗。"], ["02", "绿洲、走廊和沙漠内部站点", "分开使用", "7 个绿洲站用于拟合。走廊和沙漠内部站用于检查外推，灌溉条件差异大，不直接混合拟合。"], ["03", "雨量、温度、蒸散、风速", "保留", "按月统一单位。风已计入蒸散，不能再给同一耗水过程加一次风速修正。"], ["04", "渠首取水、到田水、月供水上限", "必须补证", "灌溉计划是申请量，实际到水决定生长。年总量不能代替月供水上限。缺记录时只能做供水情景。"], ["05", "根层可用水、土层厚度、土壤容量", "保留并补测", "直接影响旱季缓冲。即使长期覆盖变化很小，交工时的剩水也可能不同。"], ["06", "再分析土壤湿度、土壤网格资料", "辅助对照", "可看干湿趋势。层深、单位和田间条件不同，未换算前不能直接当作根层有效水的毫米数。"], ["07", "风速与日常直接风损项", "保留风速，暂缓系数", "风沙属于题目核心。旧检验中直接风损系数不稳，暂不硬拟合；保留暴露指标和灾损情景。"], ["08", "沙埋厚度、风蚀、灾后成活与补植", "保留，转任务三", "年均风速不足以推断死亡。若缺事件前后观测，按情景测试，不宣称当地发生概率。"], ["09", "盐分、地下水与根区补给", "条件保留", "目前缺少连续配对记录。遇浅地下水或盐害地段须单列，忽略时可能高估或低估补水效果。"], ["10", "造价、工日、光伏并网和发电量", "转任务二", "不决定生长参数，却直接改变工程可行性。劳力暂有富余也保留，因为题目明确要求。"], ["11", "每日降雨与供水时点", "等待复核", "现有月均分日序列无法验证真实暴雨或停水。优先查缺水月的记录，再决定是否降到月尺度。"], ["12", "全期零灌溉的建植方案", "对照保留", "可做无补水对照。若无雨养成活依据，不能仅凭初始覆盖就把它列入可施工方案。\\\\\\bottomrule"]], qs=["同意按原质量规则处理缺测吗？", "应增加哪些幼林或走廊样点？", "是否保留逐日风速用于起沙指标？", "能取得哪些月份的实际交水记录？", "是否保留低水分胁迫机制？储水偏差多大就不能接受？", "哪些层深和单位可以换算？", "接受相对暴露指标，还是需要拦沙量实测？", "有无灾前、灾后和补植记录？", "哪些地段需单独考虑盐分或地下水？", "哪些报价和工日需要重新核实？", "日模型、月模型或两者并列？依据是什么？", "有雨养成活证据吗？是否排除全期零灌溉？"], main=document.querySelector('main');
+rows.forEach(([id,name,action,reason],i)=>{
+ const el=document.createElement('section');
+ el.innerHTML='<h2>'+id+'　'+name+'</h2><b>建议 · '+action+'</b><p>'+reason+'</p><label>小组决定　<select><option>未审</option><option>同意</option><option>调整</option><option>补证后再定</option></select></label><label>'+qs[i]+'<textarea rows="2" placeholder="记录取舍理由、补证资料及负责人"></textarea></label>';main.append(el)
+});
+const all=[...document.querySelectorAll('section')];
+function update(){document.querySelector('#count').textContent='已记录 '+all.filter(x=>x.querySelector('select').selectedIndex>0).length+' / 12 项'}
+main.onchange=update;update();
+function save(){let text='B题 · 阶段二复核  '+document.querySelector('#person').value+'\n';
+all.forEach((el,i)=>{text+='\n'+rows[i].join(' ｜ ')+'\n小组决定　'+el.querySelector('select').value+'\n'+qs[i]+'\n'+el.querySelector('textarea').value+'\n'});
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',text],{type:'text/plain;charset=utf-8'}));a.download='M1-review.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+</script></html>

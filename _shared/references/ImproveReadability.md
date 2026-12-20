@@ -1,82 +1,39 @@
-# Improving readability of article
+# 论文图表怎样突出关键参数
 
-## Chart
+**动笔前先写一句读者看完图就能回答的话。** 例如“什么时候最缺水？”先找供水上限，再用同一口径比较实际用量。若年用水只占上限的 70%，而 5 月达到当月上限的 95%，决定调度的就是 5 月。把两个比例标在曲线旁，读者不用翻表换算。
 
-Always use charts when you wanna to give an array or a set of data.  
-you can create small chart to comment before giving equations to greatly improve readability, since align notations is extreme trivial in reading an article.  
+## 哪些信息值得画
 
-## Diagram
+| 要回答的问题 | 首选画法 | 留给正文或附录 |
+|---|---|---|
+| 一个参数改动后，哪个结果先变？ | [停灌对照](../gallery/m1_coupling.png)用同一组年份比较两条路径，标出首年和末年 | 其余灌溉档位、逐年明细 |
+| 哪个阈值会改变模型行为？ | [阈值曲线](../gallery/m1_stress_season.png)在转折点写数值和单位 | 分段函数推导和备选参数 |
+| 为什么相同年份的定额不同？ | [批次时间轴](../gallery/m2_cohort_idea.png)对齐年份，框出差异出现的一列 | 整数规划、批次索引和约束展开式 |
+| 哪些量最值得记住？ | [符号表](../gallery/key_notation.png)只列反复出现的输入、状态和决策指标 | 一次性系数、求和下标、局部缩写 |
+| 谁给下一个模型提供什么？ | [总流程](../gallery/workflow.png)按研究问题串起交接结果 | 求解器、损失函数和完整方程 |
 
-diagram is picture that is composed of basic element to visualize logical relationship or procedures.  
-remember do not list notations in these diagram since it's too hard for readers to familiarize notations quickly in your article.  
-use **drawio** to create diagram.  
-ep. don't use many color. 
+## 机制图和结果图分工
 
-## Plot
+[根区剖面](../gallery/m1_water_cover.png)说明覆盖率如何影响每日需水，全年满足的比例又如何影响生长。[停灌对照](../gallery/m1_coupling.png)说明同一情景下变化有多大。只解释反馈时放前者，只比较情景时放后者。需要审查水量守恒时再展开[水桶图](../gallery/m1_bucket.png)。
 
-**plot with matlab in great color:**  
-https://www.zhihu.com/people/hei-gou-52/posts  
-Plot is aimed to visualize database or give an **intrinsic** impression towards readers.  
-When we need to show multiple variables, it's good to showcase them in following maps. multi-layer plot is also a good idea, since it can give a intuitive comparison to different conditions. 
+由物理对象开始画。箭头旁写被传递的量或作用。对多个政策组合，先固定其余假设，再选择与决策相关的差异作比较。在正文清楚交代哪些是观测、哪些是模型假设或情景模拟。完整建模过程可以用[分层图](../gallery/m1_layers.png)留作附录。
 
-- vector map
-- heat map
-- 3-D equalheight map
-- line map
+## 排版检查
 
-Generally, it's not good to contain too many data in a plot. a better way to show them is to combine the chart with plot. 
+- 分图标题左对齐。单位放在标题或坐标轴上。同一个量跨图沿用颜色和线型，阈值采用红色虚线。比较不同单位的轨迹时，共享时间轴，纵轴分开。
+- 图注先交代读图必需的条件。若图内已有年份、单位和系列名称，省去重复解释。保留误差定义、底图署名和必要引文。[短图注示例](../gallery/README.md#正文首选)
+- 按论文版宽看一遍。遮住图注后，能否找到输入、参照组、关键读数？若必须靠多行小字才能看懂，先删次要系列，再考虑分图。单一数值直接写进正文。
+- 换题时，先核对数据字段、单位和假设。图 5、6 的 37.5 mm 取自基准容量 75 mm 和耗水比例 0.5。图 12 的面积、定额和年份来自 `Results/v7/model2/cohorts.csv`。这两张 TikZ 图需要手动同步参数。
 
-## Color and comment
+[可编辑 TikZ 源码](../tikz/) · [MATLAB 数据图](../matlab/paper_figures/)
 
-every plot need comment to emphasize the result and draw to conclusion. so need to remember comment without using too much notations. you can put the result into the graph instead of writing them in the next part. 
+## 图后的文字写什么
 
+围绕图中的判断选一种写法。概述趋势时指出转折点，解释数据时给出对照值，推导时说清因果条件，讨论约束时指出哪项先达到上限，回应质疑时展示反例或替代情景。公式已经定义的中间量不必逐一复述。
 
+比较政策组合时，保留每个方案的参数组和约束条件。不同政策的取值平均后，可能不再对应任何可实施的方案。可参考[调查分组](oaward/survey_followup.png)与[收入构成](oaward/revenue_mix.png)的呈现方式。
 
-## Five basic fundemental language pattern.
-
-1. Summary, the inventory part 
-2.  Explain data, explain with direct and intuitive data.
-3.  logical deduction
-4.  set constrain
-5.  Rebutter, argue with wrong idea
-
-这五种语言模式不可以有什么AI味，免责声明，强行比喻，无效的数据解释。避免过多的解释数据，而轻视了物理意义。
-
-比如模型不可以对一堆中间量进行数学解释，因为公式已经完全解释过他们了
-
-
-### Fundemental diagram 基本的模型构建图
-
-是用现实的物体，具体的方式来体现模型。对model的物理意义的intuitive直观展示，避免用一些乱七八槽的流程图很很多的算法图，这些算法都很简单，而且是现成的根本不需要再额外用图片来解释他。
-
-### 逻辑图，流程图
-
-避免只解释数学公式，或者只空谈措施的流程图。要做到：
-
-1. 选择两个最重要个公式，讲述作用
-2. 是怎么跟notation里面的变量发生关系的
-3. 最初的输入是什么，最终的目的是什么
-
-![1795168927367](oaward/tourism_layers.png)
-
-![1795169158672](oaward/tourism_impact.png)
-
-### 综合政策地图
-
-对seneario parameter 的取值，需要有一组向量来，而不是直接取平均值。这一组向量每种又对应了不同的政策强度和侧重。需要有对这一块的分类讨论，经常集中在model2中。
-
-![1795168862977](oaward/survey_followup.png)  ![1795169011245](oaward/revenue_mix.png)
-### 给模型机制挑一张图
-
-- 一个模型要同时交代输入、控制量、核心变量链、控制方程和输出时，用[分层图](../gallery/m1_layers.png)。中间斜面只放关键变量链，上方的球写两条控制方程和最终目的，下方的球写决策量和原始输入。
-- 两个更新周期互相提供输入时，用[双时钟](../gallery/m1_two_clocks.png)。让读者沿两条交接箭头各读出一个量，知道它何时固定、何时汇总。
-- 当守恒式里有多种损失时，用[存量与流量示意图](../gallery/m1_bucket.png)。在图上顺着流入追踪一遍，定位在途损失、库存消耗和溢流各发生在哪里。
-- 维护规则跟随年龄、结算跟随日历时，用[批次时间轴](../gallery/m2_cohort_idea.png)。同一日历时刻纵向比较，同时在运的各批次可能处于不同阶段。
-- 全文总流程用[输入、工具、输出三列图](../gallery/workflow.png)。每个模型一行，行间箭头上写交给下一个模型的变量。
-
-[可编辑 TikZ 源码](../tikz/)
-
-### 真实图片和数据如何对应
+## 真实图片和数据如何对应
 
 先找一件读者能在两边认出来的东西，例如同一站点、同一条道路或同一块样本，再把这个对应关系画出来。
 
@@ -86,7 +43,7 @@ every plot need comment to emphasize the result and draw to conclusion. so need 
 - 实景与调查共同交代背景：[冰川实景、位置与居民调查](oaward/glacier_survey.jpg)，图注分别写影像来源和调查对象。
 - 照片里的样本如何进入模型：[现场和样本照片](oaward/sample_photos.jpg)，按样本编号和后面的结果图对应。
 
-### 样例出处
+## 样例出处
 
 `oaward/` 中的图是往届 O 奖论文的节选，只用于团队查阅构图。用到新论文里时换成该题自己的照片和数据，并随图标注来源。
 

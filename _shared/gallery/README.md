@@ -1,6 +1,56 @@
 # 图册
 
-预览由 `matlab/demo_palettes.m`、`matlab/demo_charts.m` 和终稿出图脚本生成，数据除终稿各图外都是合成的。
+## 正文首选
+
+以下图号对应原论文。每幅图下方提供可直接采用的英文短图注。图中数值来自本题基准设置或模拟结果，换题时按新数据调整。通用图型和配色演示使用合成数据。
+
+### 图 2 · 模型之间传递什么
+
+![从水分响应到建设计划和风险判断](workflow.png)
+
+Each stand’s water and cover history informs planting decisions and subsequent risk tests.
+
+### 图 3 · 地图与观测共用站号
+
+![图 3 站网与覆盖](data_stations.jpg)
+
+Growing-season cover by station, June–September 2015–2025 (mean ± 1 SD across years). Basemap © Esri World Imagery.
+
+### 核心符号表
+
+![贯穿论文的七个量](key_notation.png)
+
+[表格源码](../tikz/key_notation.tex)中的表体可以直接复制到正文。局部下标和仅使用一次的参数在首次出现处定义。
+
+### 图 5、6 合并 · 植被需水与根区储水
+
+![根区剖面及日、年反馈](m1_water_cover.png)
+
+Cover sets daily demand, and the share met over the year limits growth.
+
+### 图 7 · 水分和温度阈值
+
+![胁迫阈值与季节变化](m1_stress_season.png)
+
+Water stress begins below 37.5 mm of storage. Seasonal demand reaches its full rate at 25 °C.
+
+### 图 8 补充 · 停灌后的响应
+
+![持续灌溉与停灌的模拟对照](m1_coupling.png)
+
+In the first year without irrigation, plants meet 4.5% of demand while cover remains at 19.5%.
+
+### 图 12 · 同年不同林龄
+
+![各批次灌溉定额](m2_cohort_idea.png)
+
+In year 4, the younger cohort C receives 100 mm, compared with 300 mm for A and B.
+
+### 图 13 · 年度计划
+
+![建设、用水与资金](m2_plan.png)
+
+At the 60% ecological target, the plan uses 95% of the May water allowance and 70% of the annual allowance in year 8.
 
 ## 配色
 
@@ -162,19 +212,11 @@
 
 ![bars3d](charts/bars3d.png)
 
-## 终稿的图
+## 其他论文示例与原版分图
 
 ### 图 1 管理因素
 
 ![图 1 管理因素](intro_factors.jpg)
-
-### 图 2 总流程
-
-![图 2 总流程](workflow.png)
-
-### 图 3 站网与覆盖
-
-![图 3 站网与覆盖](data_stations.jpg)
 
 ### 图 4 模型 1 分层图
 
@@ -187,10 +229,6 @@
 ### 图 6 根区水桶
 
 ![图 6 根区水桶](m1_bucket.png)
-
-### 图 7 胁迫与季节
-
-![图 7 胁迫与季节](m1_stress_season.png)
 
 ### 图 8a 观测与预测
 
@@ -211,14 +249,6 @@
 ### 图 11 模型 2 分层图
 
 ![图 11 模型 2 分层图](m2_layers.png)
-
-### 图 12 批次时间轴
-
-![图 12 批次时间轴](m2_cohort_idea.png)
-
-### 图 13 建设计划
-
-![图 13 建设计划](m2_plan.png)
 
 ### 图 15 韧性与恢复
 

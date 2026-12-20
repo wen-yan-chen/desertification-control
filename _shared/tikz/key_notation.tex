@@ -1,0 +1,19 @@
+% Reuse the tabular block in the paper. Define local indices with their equations.
+\documentclass[border=3pt]{standalone}
+\usepackage{newtxtext,newtxmath,booktabs}
+\begin{document}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l p{8.4cm} l@{}}
+\toprule
+Symbol & Meaning & Unit \\
+\midrule
+$I$ & Annual irrigation depth & mm/yr \\
+$M_j$ & Root-zone water stored on day $j$ & mm \\
+$\overline W_t$ & Fraction of water demand met in year $t$ & 0--1 \\
+$V_t$ & Vegetation cover at the start of year $t$ & \% \\
+$H$ & Cumulative ecological benefit & effective ha$\,\cdot\,$yr \\
+$N$ & Net present cost & CNY \\
+$\tau_{\mathrm{proj}}$ & Time to the first project warning & yr \\
+\bottomrule
+\end{tabular}
+\end{document}
